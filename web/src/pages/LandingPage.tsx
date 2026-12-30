@@ -408,7 +408,7 @@ export default function LandingPage() {
               </p>
               <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-cream/55">
                 <span className="h-1.5 w-1.5 rounded-full bg-orange" />
-                Head Office: CBD, Abuja
+                Head Office: Central Business District (CBD), FCT - Abuja
               </div>
             </div>
 
@@ -467,7 +467,11 @@ export default function LandingPage() {
                   </div>
                   <div className="mt-4 space-y-4">
                     <ContactLine icon={Phone} label="Phone" value="+234 803 156 0865" href="tel:+2348031560865" />
-                    <ContactLine icon={Building2} label="Head Office" value="CBD, Abuja" />
+                    <ContactLine
+                      icon={Building2}
+                      label="Head Office"
+                      value="Central Business District (CBD), FCT - Abuja"
+                    />
                   </div>
                   <div className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-cream/40">
                     Built for well-organised cooperatives, beginning with government staff
@@ -490,6 +494,9 @@ export default function LandingPage() {
                 settlement.
               </p>
               <div className="mt-5 font-display text-lg italic text-orange">Simply settled.</div>
+              <p className="mt-4 max-w-xs text-[11px] leading-relaxed text-cream/45">
+                CIVA means <span className="text-cream/80">Credit Insured Vendor Assurance</span>.
+              </p>
             </div>
 
             <FooterColumn
@@ -522,7 +529,9 @@ export default function LandingPage() {
                   <span>
                     Head Office
                     <br />
-                    CBD, Abuja
+                    Central Business District (CBD)
+                    <br />
+                    FCT - Abuja
                   </span>
                 </div>
                 <a

@@ -4,6 +4,10 @@ Cooperative-powered commerce with monthly credit, local vendors, direct fulfilme
 
 CIVA is standalone. It has its own member, vendor, credit and cycle data. The cooperative is the lender of record; CIVA is the marketplace and settlement layer.
 
+CIVA stands for **Credit Insured Vendor Assurance**.
+
+Head Office: Central Business District (CBD), FCT - Abuja. Phone: +234 803 156 0865.
+
 ## Repository
 
 - `backend/` — Django 5.2 / DRF API. Four role types: CIVA operator, cooperative manager (role key `coop_admin`), member, vendor.
