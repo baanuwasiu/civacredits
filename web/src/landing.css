@@ -1,0 +1,407 @@
+/* Public landing page — built from the CIVACredits pitch cover system. */
+
+.lp-page {
+  overflow-x: hidden;
+}
+
+.lp-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(650px 500px at 8% 10%, rgba(13, 106, 120, 0.07), transparent 68%),
+    radial-gradient(500px 420px at 84% 90%, rgba(245, 130, 32, 0.05), transparent 70%),
+    linear-gradient(180deg, #fbf8f1 0%, #f5efe4 100%);
+}
+
+.lp-hero-panel {
+  display: none;
+}
+
+.lp-hero-visual {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  padding: 0.9rem;
+  background:
+    radial-gradient(300px 320px at 78% 12%, rgba(28, 157, 165, 0.42), transparent 70%),
+    linear-gradient(150deg, #0a4b55 0%, #06343c 58%, #042a31 100%);
+}
+
+.lp-halo {
+  position: absolute;
+  top: -37%;
+  right: -34%;
+  width: 128%;
+  aspect-ratio: 1;
+  border: clamp(62px, 10vw, 86px) solid rgba(245, 130, 32, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.lp-halo::after {
+  content: "";
+  position: absolute;
+  right: 4%;
+  bottom: -62%;
+  width: 86%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(247, 243, 235, 0.12);
+  border-radius: 50%;
+}
+
+.lp-stage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 425px;
+  margin: 0 auto;
+}
+
+.lp-report {
+  position: absolute;
+  top: 1%;
+  left: 0;
+  width: 63%;
+  padding: clamp(15px, 1.8vw, 22px);
+  border-radius: clamp(18px, 2vw, 25px);
+  color: #082f36;
+  background: #f2eadc;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.18);
+  transform: rotate(-5.5deg);
+}
+
+.lp-report-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #0d6a78;
+  font-size: clamp(7px, 0.75vw, 8.5px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.lp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f58220;
+}
+
+.lp-report-title {
+  margin-top: clamp(22px, 3.4vw, 36px);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(23px, 2.8vw, 34px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.lp-report-meta {
+  margin-top: 10px;
+  color: #0d6a78;
+  font-size: clamp(7px, 0.75vw, 8.5px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.lp-report-bars {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(9px, 1.3vw, 13px);
+  margin-top: clamp(20px, 2.8vw, 30px);
+}
+
+.lp-report-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lp-report-row span {
+  width: 48px;
+  flex: 0 0 auto;
+  color: rgba(8, 47, 54, 0.6);
+  font-size: clamp(7px, 0.75vw, 8.5px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lp-report-track {
+  height: 7px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(13, 106, 120, 0.18);
+}
+
+.lp-report-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #0d6a78;
+}
+
+.lp-report-row:first-child .lp-report-track i {
+  background: #f58220;
+}
+
+.lp-report-row:last-child .lp-report-track i {
+  opacity: 0.55;
+}
+
+.lp-report-foot {
+  margin-top: clamp(20px, 2.8vw, 30px);
+  color: rgba(8, 47, 54, 0.57);
+  font-size: clamp(9px, 1vw, 10.5px);
+  line-height: 1.42;
+}
+
+.lp-credit {
+  position: absolute;
+  top: 21%;
+  right: 0;
+  width: 70%;
+  padding: clamp(16px, 1.8vw, 23px);
+  border-radius: clamp(18px, 2vw, 25px);
+  color: #f7f3eb;
+  background:
+    radial-gradient(350px 260px at 86% 0%, rgba(27, 155, 164, 0.45), transparent 68%),
+    linear-gradient(150deg, #0d5560 0%, #083a43 62%, #052d34 100%);
+  border: 1px solid rgba(247, 243, 235, 0.16);
+  box-shadow: 0 28px 55px rgba(0, 0, 0, 0.36);
+  transform: rotate(4deg);
+}
+
+.lp-credit-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lp-credit-top img {
+  display: block;
+  width: clamp(96px, 10vw, 126px);
+  height: auto;
+}
+
+.lp-chip {
+  width: 27px;
+  height: 21px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(247, 243, 235, 0.45);
+  border-radius: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(247, 243, 235, 0.18) 0 1px,
+    transparent 1px 6px
+  );
+}
+
+.lp-credit-label {
+  margin-top: clamp(24px, 3.5vw, 40px);
+  color: rgba(247, 243, 235, 0.6);
+  font-size: clamp(7px, 0.75vw, 8.5px);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.lp-credit-amount {
+  margin-top: 8px;
+  color: #f7f3eb;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.lp-credit-note {
+  margin-top: 7px;
+  color: rgba(247, 243, 235, 0.68);
+  font-size: clamp(9px, 1vw, 11px);
+}
+
+.lp-credit-divider {
+  height: 1px;
+  margin: clamp(15px, 2vw, 20px) 0 clamp(11px, 1.5vw, 15px);
+  background: rgba(247, 243, 235, 0.16);
+}
+
+.lp-credit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: clamp(8px, 0.95vw, 10px);
+}
+
+.lp-credit-row span {
+  color: rgba(247, 243, 235, 0.47);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lp-credit-row b {
+  color: rgba(247, 243, 235, 0.9);
+  font-weight: 500;
+  text-align: right;
+}
+
+.lp-credit-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(20px, 3vw, 38px);
+  color: #f8a14a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(12px, 1.2vw, 13px);
+  font-style: italic;
+}
+
+.lp-credit-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f58220;
+}
+
+.lp-swoosh {
+  position: absolute;
+  left: 2%;
+  bottom: 2%;
+  width: 56%;
+  height: auto;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.lp-stage-caption {
+  position: absolute;
+  right: 1%;
+  bottom: 1%;
+  color: rgba(247, 243, 235, 0.42);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Hero type scale and panel on desktop */
+@media (min-width: 640px) {
+  .lp-stage {
+    height: 515px;
+  }
+
+  .lp-hero-visual {
+    padding: 1.15rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lp-hero-panel {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 47%;
+    overflow: hidden;
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+    background:
+      radial-gradient(360px 320px at 78% 12%, rgba(28, 157, 165, 0.42), transparent 70%),
+      linear-gradient(150deg, #0a4b55 0%, #06343c 58%, #042a31 100%);
+    color: #f7f3eb;
+  }
+
+  .lp-hero-visual {
+    padding: 0.75rem 0 0 0.75rem;
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .lp-stage {
+    height: 535px;
+  }
+
+  .lp-blur {
+    position: absolute;
+    right: -20%;
+    bottom: -35%;
+    width: 60%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgba(13, 106, 120, 0.35);
+    filter: blur(80px);
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .lp-stage {
+    height: 390px;
+  }
+
+  .lp-report {
+    width: 65%;
+  }
+
+  .lp-credit {
+    width: 72%;
+  }
+}
+
+/* Landing paper grain / section helpers */
+.lp-rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(8, 47, 54, 0.14), transparent);
+}
+
+.lp-stat-band {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(650px 420px at 94% 0%, rgba(25, 142, 151, 0.32), transparent 65%),
+    radial-gradient(520px 380px at 4% 100%, rgba(245, 130, 32, 0.12), transparent 65%),
+    linear-gradient(140deg, #073b43 0%, #052e35 58%, #04272e 100%);
+}
+
+.lp-stat-band::after {
+  content: "";
+  position: absolute;
+  right: -180px;
+  top: -260px;
+  width: 620px;
+  height: 620px;
+  border: 1px solid rgba(247, 243, 235, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.lp-cta-band {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(460px 360px at 92% 8%, rgba(25, 142, 151, 0.36), transparent 68%),
+    linear-gradient(145deg, #083d46 0%, #052e35 65%, #04272e 100%);
+}
+
+.lp-cta-swoosh {
+  position: absolute;
+  right: 4%;
+  bottom: -18%;
+  width: min(460px, 44%);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.lp-footer {
+  background:
+    radial-gradient(500px 300px at 90% 0%, rgba(13, 106, 120, 0.18), transparent 70%),
+    #042a31;
+}

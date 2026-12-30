@@ -6,6 +6,7 @@ import AppShell from "./components/AppShell";
 import { roleHome, useAuth } from "./lib/auth";
 import type { Role } from "./lib/types";
 import CoopDashboard from "./pages/CoopDashboard";
+import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import MemberDashboard from "./pages/MemberDashboard";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -21,12 +22,6 @@ function FullPageLoader() {
       <Loader2 size={22} className="animate-spin text-teal" />
     </div>
   );
-}
-
-function RootRedirect() {
-  const { user, loading } = useAuth();
-  if (loading) return <FullPageLoader />;
-  return <Navigate to={user ? roleHome(user.role) : "/login"} replace />;
 }
 
 function RequireAuth() {
@@ -54,7 +49,7 @@ function RoleIndexRedirect() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<RootRedirect />} />
+      <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register/cooperative" element={<RegisterCooperativePage />} />
       <Route path="/register/member" element={<RegisterMemberPage />} />

@@ -65,11 +65,11 @@ export default function RegisterMemberPage() {
     return (
       <PublicFrame
         title="Your registration is with your cooperative."
-        description="A cooperative administrator must approve the membership before CIVA can set a monthly credit line."
+        description="A cooperative manager must approve the membership before CIVA can set a monthly credit line."
       >
         <SuccessPanel
           title="Waiting for cooperative approval."
-          message="You can sign in now to see your status. Once approved, your cooperative administrator will set the monthly credit line; the CIVA minimum is ₦100,000."
+          message="You can sign in now to see your status. Once approved, your cooperative manager will set the monthly credit line; the CIVA minimum is ₦100,000."
         />
       </PublicFrame>
     );
@@ -78,7 +78,7 @@ export default function RegisterMemberPage() {
   return (
     <PublicFrame
       title="Join your cooperative on CIVA."
-      description="Use the cooperative code from your administrator. Registration is reviewed by the cooperative before a credit line is assigned."
+      description="Use the cooperative code from your manager. Registration is reviewed by the cooperative before a credit line is assigned."
     >
       <form onSubmit={onSubmit} className="space-y-5">
         {error && <InlineNotice tone="danger">{error}</InlineNotice>}
@@ -92,7 +92,7 @@ export default function RegisterMemberPage() {
             <Field
               label="Cooperative code"
               required
-              hint="Your administrator can share this code. It looks like CIVA-ABC123."
+              hint="Your manager can share this code. It looks like CIVA-ABC123."
             >
               <TextInput
                 required

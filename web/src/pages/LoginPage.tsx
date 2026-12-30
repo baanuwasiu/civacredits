@@ -69,10 +69,9 @@ export default function LoginPage() {
         </div>
 
         <div className="relative flex flex-wrap gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-cream/50">
-          <span className="rounded-full border border-white/10 px-3 py-1.5">Cooperative admin</span>
-          <span className="rounded-full border border-white/10 px-3 py-1.5">Member</span>
-          <span className="rounded-full border border-white/10 px-3 py-1.5">Vendor</span>
-          <span className="rounded-full border border-white/10 px-3 py-1.5">CIVA operator</span>
+          <span className="rounded-full border border-white/10 px-3 py-1.5">Cooperative managers</span>
+          <span className="rounded-full border border-white/10 px-3 py-1.5">Members</span>
+          <span className="rounded-full border border-white/10 px-3 py-1.5">Vendors</span>
         </div>
       </section>
 
@@ -169,8 +168,8 @@ export default function LoginPage() {
           </div>
 
           <p className="mt-8 text-xs leading-relaxed text-ink/35">
-            CIVA operators are created internally. Contact the CIVA team if you need operator
-            access.
+            CIVA operator accounts are created internally. Operators can sign in here for now; a
+            dedicated console is planned. Contact the CIVA team if you need access.
           </p>
         </div>
       </section>

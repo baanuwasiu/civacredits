@@ -35,7 +35,7 @@ class UserManager(BaseUserManager):
 class User(AbstractBaseUser, PermissionsMixin):
     class Role(models.TextChoices):
         OPERATOR = "operator", "CIVA operator"
-        COOP_ADMIN = "coop_admin", "Cooperative admin"
+        COOP_ADMIN = "coop_admin", "Cooperative manager"
         MEMBER = "member", "Member"
         VENDOR = "vendor", "Vendor"
 

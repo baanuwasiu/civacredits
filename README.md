@@ -6,19 +6,20 @@ CIVA is standalone. It has its own member, vendor, credit and cycle data. The co
 
 ## Repository
 
-- `backend/` — Django 5.2 / DRF API. Four role types: operator, cooperative admin, member, vendor.
-- `web/` — React 18 + Vite + TypeScript web portals.
+- `backend/` — Django 5.2 / DRF API. Four role types: CIVA operator, cooperative manager (role key `coop_admin`), member, vendor.
+- `web/` — React 18 + Vite + TypeScript public site and role portals.
 - `docs/PLAN.md` — the phased build plan, domain model and Phase 1 scope.
 
 ## What exists in Phase 1
 
 - Cooperative self-registration and operator verification.
+- Public landing page at `/` with the CIVACredits story, products, contact details and sign-in entry point.
 - Required recovery-agreement reference before a cooperative can offer credit.
 - Member self-registration and cooperative-admin approval.
 - Monthly credit cycles, member credit accounts and an append-only ledger.
 - Minimum monthly credit line of **₦100,000**.
 - Vendor self-registration and operator verification.
-- Role dashboards for operators, cooperative admins, members and vendors.
+- Role dashboards for operators, cooperative managers, members and vendors.
 - Audit log for approvals and credit-limit changes.
 - Seed command with demo accounts.
 
@@ -60,10 +61,19 @@ pnpm build
 
 Phase 1 has 11 API tests covering registration, verification, permission isolation, the agreement gate, credit limits, the ledger and vendor onboarding.
 
+## Public site and sign-in
+
+- `/` is the public landing page.
+- `/login` is the shared sign-in used by cooperative managers, members and vendors today. CIVA operator accounts still use it while the internal console is pending.
+- The public/manager/member/vendor split from the internal CIVA console is a planned decision; `/admin` is reserved for that later route.
+
 ## Screens
 
+- [Public landing page](docs/screens/landing.png)
+- [Public landing page — full](docs/screens/landing-full.png)
+- [Public landing page — responsive](docs/screens/landing-mobile.png)
 - [Operator control room](docs/screens/operator.png)
-- [Cooperative administrator workspace](docs/screens/coop.png)
+- [Cooperative manager workspace](docs/screens/coop.png)
 - [Member credit view](docs/screens/member.png)
 - [Vendor store profile](docs/screens/vendor.png)
 - [Sign in](docs/screens/login.png)
@@ -77,12 +87,12 @@ All seeded accounts use the password `CivaDemo!2026`.
 | Role | Email |
 |---|---|
 | CIVA operator | `operator@civacredits.test` |
-| Cooperative admin | `admin@civacredits.test` |
+| Cooperative manager | `admin@civacredits.test` |
 | Member, approved | `member1@civacredits.test` |
 | Member, pending | `member4@civacredits.test` |
 | Vendor, approved | `vendor@civacredits.test` |
 | Vendor, pending | `pending.vendor@civacredits.test` |
-| Pending cooperative admin | `pending.admin@civacredits.test` |
+| Pending cooperative manager | `pending.admin@civacredits.test` |
 
 The seed command prints the demo cooperative code, which members need to register.
 
@@ -110,7 +120,7 @@ Operator:
 - `POST /operator/vendors/<id>/approve/`
 - `POST /operator/vendors/<id>/reject/`
 
-Cooperative admin:
+Cooperative manager:
 
 - `GET /coop/me/`
 - `GET /coop/members/`

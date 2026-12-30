@@ -5,7 +5,7 @@
 
 CIVACredits is a standalone product. It does **not** depend on any third-party cooperative management system. The cooperative remains the lender of record. CIVA is the marketplace and settlement layer.
 
-**Implemented in this repo (Phase 1):** cooperative registration and CIVA verification, recovery-agreement gate, member registration and approval, vendor onboarding, monthly credit cycles, ₦100,000 minimum line, append-only credit ledger, role dashboards, audit log, 11 API tests, and a responsive React web portal. Shopping, coupons, orders, fulfilment, settlement and mobile apps remain in the later phases.
+**Implemented in this repo (Phase 1):** cooperative registration and CIVA verification, recovery-agreement gate, member registration and approval, vendor onboarding, monthly credit cycles, ₦100,000 minimum line, append-only credit ledger, role dashboards, audit log, 11 API tests, a responsive React web portal, and the public landing page at `/`. Shopping, coupons, orders, fulfilment, settlement and mobile apps remain in the later phases.
 
 ---
 
@@ -26,7 +26,7 @@ CIVACredits is a standalone product. It does **not** depend on any third-party c
 | Role | What they do | Scope |
 |---|---|---|
 | **CIVA operator** | Verify cooperatives and vendors, oversee cycles, manage exceptions, manage the system | All data |
-| **Cooperative administrator** | Register the cooperative, approve members, set monthly limits, monitor the monthly cycle, confirm settlement | Own cooperative only |
+| **Cooperative manager** | Register the cooperative, approve members, set monthly limits, monitor the monthly cycle, confirm settlement | Own cooperative only |
 | **Member** | Register or accept an invitation, see their limit and balance, later shop with credit and coupons | Own account only |
 | **Vendor** | Register a store, later list products, accept and deliver orders, receive settlement or early-payout discount | Own store only |
 
@@ -137,7 +137,7 @@ civa/
 - Monthly credit cycle, member credit account, minimum ₦100,000 limit, ledger.
 - Vendor self-registration; CIVA operator verification.
 - Operator verification queues.
-- Role dashboards: operator, cooperative admin, member, vendor.
+- Role dashboards: operator, cooperative manager, member, vendor.
 - Audit log on every approval and limit change.
 - Tests and seed data.
 
@@ -242,8 +242,9 @@ civa/
 
 ## 8. Open questions to settle in the build
 
-1. Should a cooperative admin be able to upload signed agreement PDFs in Phase 1, or should CIVA operators upload them from the bank/legal team?
+1. Should a cooperative manager be able to upload signed agreement PDFs in Phase 1, or should CIVA operators upload them from the bank/legal team?
 2. Does "minimum monthly threshold ₦100,000" mean a minimum **monthly credit line**, or a minimum **monthly spend/transaction volume**? This build uses it as a credit line.
-3. Should member onboarding be self-registration only, or can cooperative admins add members directly? The build supports both: self-registration plus admin approval, and admin-created members.
+3. Should member onboarding be self-registration only, or can cooperative managers add members directly? The build supports both: self-registration plus manager approval, and manager-created members.
 4. Should member limits be set per month manually, or copied from the previous cycle as a default? Phase 1 starts manual with a copy-forward action later.
 5. What is the cooperative's recovery day and grace period? Phase 1 stores `settlement_day` and recovery notes; the accounting automation comes in Phase 4.
+6. The public sign-in currently serves cooperative managers, members, vendors and CIVA operators. The public/manager/member/vendor split from the internal CIVA console is a later decision; `/admin` is reserved for that route.

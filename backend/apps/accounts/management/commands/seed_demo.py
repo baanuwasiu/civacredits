@@ -253,7 +253,7 @@ class Command(BaseCommand):
         self.stdout.write("")
         self.stdout.write("Demo accounts (all use password CivaDemo!2026):")
         self.stdout.write("  Operator:          operator@civacredits.test")
-        self.stdout.write("  Cooperative admin: admin@civacredits.test")
+        self.stdout.write("  Cooperative manager: admin@civacredits.test")
         self.stdout.write("  Member (active):   member1@civacredits.test")
         self.stdout.write("  Member (pending):  member4@civacredits.test")
         self.stdout.write("  Vendor (active):   vendor@civacredits.test")

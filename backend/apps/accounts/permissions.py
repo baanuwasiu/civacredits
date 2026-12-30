@@ -9,7 +9,7 @@ class IsOperator(BasePermission):
 
 
 class IsCoopAdmin(BasePermission):
-    message = "Cooperative administrator access is required."
+    message = "Cooperative manager access is required."
 
     def has_permission(self, request, view) -> bool:
         return bool(request.user and request.user.is_authenticated and request.user.is_coop_admin)

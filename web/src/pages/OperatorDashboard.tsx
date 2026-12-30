@@ -436,7 +436,7 @@ function ApproveCooperativeModal({
       <div className="space-y-4">
         <p className="text-sm leading-relaxed text-ink/60">
           Record the signed recovery agreement before activation. Without it, cooperative
-          administrators cannot set a member credit line.
+          managers cannot set a member credit line.
         </p>
         {error && <InlineNotice tone="danger">{error}</InlineNotice>}
         <Field

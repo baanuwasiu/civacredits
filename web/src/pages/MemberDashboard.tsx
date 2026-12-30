@@ -62,7 +62,7 @@ export default function MemberDashboard() {
         <div className="mb-5">
           <InlineNotice tone={data.member.status === "rejected" ? "danger" : "warning"}>
             {data.member.status === "rejected"
-              ? "Your membership registration was rejected. Contact your cooperative administrator."
+              ? "Your membership registration was rejected. Contact your cooperative manager."
               : "Your membership is awaiting cooperative approval. A credit line can be set once you are approved."}
           </InlineNotice>
         </div>
@@ -87,7 +87,7 @@ export default function MemberDashboard() {
             <h2 className="mt-5 font-display text-3xl text-ink">No credit line yet.</h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/55">
               Your cooperative has approved your membership but has not set the monthly credit
-              line. Ask the cooperative administrator to set it for this cycle. The CIVA minimum
+              line. Ask the cooperative manager to set it for this cycle. The CIVA minimum
               is {naira(data.minimum_monthly_line)}.
             </p>
           </div>

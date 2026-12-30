@@ -99,7 +99,7 @@ export function roleLabel(role: Role): string {
     case "operator":
       return "CIVA operator";
     case "coop_admin":
-      return "Cooperative admin";
+      return "Cooperative manager";
     case "member":
       return "Member";
     case "vendor":

@@ -22,7 +22,7 @@ class MemberRegisterView(APIView):
         return Response(
             {
                 "member": MemberAdminSerializer(member).data,
-                "message": "Registration received. Your cooperative administrator must approve it.",
+                "message": "Registration received. Your cooperative manager must approve it.",
             },
             status=status.HTTP_201_CREATED,
         )

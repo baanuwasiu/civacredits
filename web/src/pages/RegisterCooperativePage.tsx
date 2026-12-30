@@ -46,11 +46,11 @@ export default function RegisterCooperativePage() {
     event.preventDefault();
     setError("");
     if (form.admin_password !== form.admin_password_confirm) {
-      setError("The administrator passwords do not match.");
+      setError("The manager passwords do not match.");
       return;
     }
     if (form.admin_password.length < 8) {
-      setError("The administrator password must be at least 8 characters.");
+      setError("The manager password must be at least 8 characters.");
       return;
     }
     setSubmitting(true);
@@ -85,7 +85,7 @@ export default function RegisterCooperativePage() {
     return (
       <PublicFrame
         title="Your cooperative is with CIVA."
-        description="Keep the cooperative code safe. Members need it to register, and the cooperative administrator can sign in now to track verification."
+        description="Keep the cooperative code safe. Members need it to register, and the cooperative manager can sign in now to track verification."
       >
         <SuccessPanel
           title="Verification requested."
@@ -99,7 +99,7 @@ export default function RegisterCooperativePage() {
   return (
     <PublicFrame
       title="Register your cooperative."
-      description="Start with the cooperative, its recovery terms and a primary administrator account. CIVA verifies the organisation before any member credit is committed."
+      description="Start with the cooperative, its recovery terms and a primary manager account. CIVA verifies the organisation before any member credit is committed."
     >
       <form onSubmit={onSubmit} className="space-y-5">
         {error && <InlineNotice tone="danger">{error}</InlineNotice>}
@@ -212,7 +212,7 @@ export default function RegisterCooperativePage() {
         </Card>
 
         <Card>
-          <SectionTitle number="03" title="Primary administrator" />
+          <SectionTitle number="03" title="Primary manager" />
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <Field label="Full name" required>
@@ -224,7 +224,7 @@ export default function RegisterCooperativePage() {
                 />
               </Field>
             </div>
-            <Field label="Admin email" required>
+            <Field label="Manager email" required>
               <TextInput
                 type="email"
                 required
@@ -233,7 +233,7 @@ export default function RegisterCooperativePage() {
                 placeholder="admin@cooperative.org"
               />
             </Field>
-            <Field label="Admin phone">
+            <Field label="Manager phone">
               <TextInput
                 value={form.admin_phone}
                 onChange={(event) => setField("admin_phone", event.target.value)}
