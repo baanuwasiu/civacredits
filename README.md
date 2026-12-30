@@ -1,0 +1,146 @@
+# CIVACredits
+
+Cooperative-powered commerce with monthly credit, local vendors, direct fulfilment and cooperative settlement.
+
+CIVA is standalone. It has its own member, vendor, credit and cycle data. The cooperative is the lender of record; CIVA is the marketplace and settlement layer.
+
+## Repository
+
+- `backend/` — Django 5.2 / DRF API. Four role types: operator, cooperative admin, member, vendor.
+- `web/` — React 18 + Vite + TypeScript web portals.
+- `docs/PLAN.md` — the phased build plan, domain model and Phase 1 scope.
+
+## What exists in Phase 1
+
+- Cooperative self-registration and operator verification.
+- Required recovery-agreement reference before a cooperative can offer credit.
+- Member self-registration and cooperative-admin approval.
+- Monthly credit cycles, member credit accounts and an append-only ledger.
+- Minimum monthly credit line of **₦100,000**.
+- Vendor self-registration and operator verification.
+- Role dashboards for operators, cooperative admins, members and vendors.
+- Audit log for approvals and credit-limit changes.
+- Seed command with demo accounts.
+
+Not in Phase 1: shopping, catalogues, orders, coupons, delivery, payouts, settlement automation, mobile apps.
+
+## Run locally (backend)
+
+Requires Python 3.12+ and a database. SQLite is the default.
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_demo
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+```
+
+## Run locally (web)
+
+```powershell
+cd web
+pnpm install
+pnpm dev
+```
+
+Open `http://localhost:5173`. Vite proxies `/api` to `http://127.0.0.1:8000`.
+
+## Verify
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe manage.py test
+
+cd ..\web
+pnpm build
+```
+
+Phase 1 has 11 API tests covering registration, verification, permission isolation, the agreement gate, credit limits, the ledger and vendor onboarding.
+
+## Screens
+
+- [Operator control room](docs/screens/operator.png)
+- [Cooperative administrator workspace](docs/screens/coop.png)
+- [Member credit view](docs/screens/member.png)
+- [Vendor store profile](docs/screens/vendor.png)
+- [Sign in](docs/screens/login.png)
+- [Cooperative registration](docs/screens/register-cooperative.png)
+- [Responsive member view](docs/screens/member-500.png)
+
+## Demo accounts
+
+All seeded accounts use the password `CivaDemo!2026`.
+
+| Role | Email |
+|---|---|
+| CIVA operator | `operator@civacredits.test` |
+| Cooperative admin | `admin@civacredits.test` |
+| Member, approved | `member1@civacredits.test` |
+| Member, pending | `member4@civacredits.test` |
+| Vendor, approved | `vendor@civacredits.test` |
+| Vendor, pending | `pending.vendor@civacredits.test` |
+| Pending cooperative admin | `pending.admin@civacredits.test` |
+
+The seed command prints the demo cooperative code, which members need to register.
+
+## API
+
+Base URL: `/api/v1/`.
+
+- `POST /auth/login/` — email + password, returns access/refresh tokens and the signed-in user.
+- `POST /auth/refresh/`
+- `GET /auth/me/`
+
+Public registration:
+
+- `POST /cooperatives/register/`
+- `POST /members/register/`
+- `POST /vendors/register/`
+
+Operator:
+
+- `GET /operator/overview/`
+- `GET /operator/cooperatives/`
+- `POST /operator/cooperatives/<id>/approve/`
+- `POST /operator/cooperatives/<id>/reject/`
+- `GET /operator/vendors/`
+- `POST /operator/vendors/<id>/approve/`
+- `POST /operator/vendors/<id>/reject/`
+
+Cooperative admin:
+
+- `GET /coop/me/`
+- `GET /coop/members/`
+- `POST /coop/members/<id>/approve/`
+- `POST /coop/members/<id>/reject/`
+- `POST /coop/members/<id>/limit/`
+- `GET /coop/credit-summary/`
+
+Member:
+
+- `GET /member/credit/`
+
+Vendor:
+
+- `GET /vendor/me/`
+
+## Operator accounts
+
+Operator accounts are created internally, never by public registration:
+
+```powershell
+python manage.py create_operator --email ops@civacredits.com --password "a-strong-password" --name "Operations Lead"
+```
+
+The seed command also creates `operator@civacredits.test`.
+
+## Production notes
+
+- Replace the local secret in `.env`.
+- Use PostgreSQL via `DATABASE_URL`.
+- Put a real object store behind `MEDIA_*` before handling agreements or vendor documents.
+- Add email/SMS provider, job queue and PSP before Phase 4.
+- The API code targets Django 5.2 LTS in `requirements.txt`. The live smoke test in this workspace used an existing Django 4.2 runtime because PyPI installs were slow; re-run the suite on Django 5.2 before deployment.

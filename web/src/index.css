@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    min-width: 320px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: #f58220;
+    color: #082f36;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f58220;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-ink/10 bg-white shadow-card;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/55;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 transition focus:border-teal focus:outline-none focus:ring-4 focus:ring-teal/10;
+  }
+
+  .input-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-100;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .btn-primary {
+    @apply bg-orange text-ink hover:bg-[#ff9943] active:translate-y-px;
+  }
+
+  .btn-teal {
+    @apply bg-teal text-white hover:bg-teal-dark active:translate-y-px;
+  }
+
+  .btn-secondary {
+    @apply border border-ink/15 bg-white text-ink hover:border-teal/40 hover:bg-teal-soft/50;
+  }
+
+  .btn-ghost {
+    @apply text-ink/70 hover:bg-ink/5 hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply border border-red-200 bg-red-50 text-red-700 hover:bg-red-100;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/70;
+  }
+
+  .stat-label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/45;
+  }
+
+  .stat-value {
+    @apply mt-2 font-display text-3xl leading-none tracking-tight text-ink;
+  }
+}
