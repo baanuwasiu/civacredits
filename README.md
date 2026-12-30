@@ -76,6 +76,7 @@ Phase 1 has 11 API tests covering registration, verification, permission isolati
 - [Public landing page](docs/screens/landing.png)
 - [Public landing page — full](docs/screens/landing-full.png)
 - [Public landing page — responsive](docs/screens/landing-mobile.png)
+- [Public landing footer](docs/screens/landing-footer.png)
 - [Operator control room](docs/screens/operator.png)
 - [Cooperative manager workspace](docs/screens/coop.png)
 - [Member credit view](docs/screens/member.png)
