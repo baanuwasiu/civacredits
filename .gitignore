@@ -12,6 +12,7 @@ node_modules/
 web/node_modules/
 web/dist/
 web/.env.local
+*.tsbuildinfo
 
 # Tooling
 .DS_Store
