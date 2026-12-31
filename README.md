@@ -8,11 +8,16 @@ CIVA stands for **Credit Insured Vendor Assurance**.
 
 Head Office: Central Business District (CBD), FCT - Abuja. Phone: +234 803 156 0865.
 
+> **Planning baseline (2026-12-31):** the public landing page is the approved surface.
+> The Phase 1 backend below is a prototype and is not the production schema. The
+> production plan — users, tables, APIs, cPanel/Node hosting and phases — is in
+> [`docs/PLAN.md`](docs/PLAN.md). Phase 0 is the next step.
+
 ## Repository
 
 - `backend/` — Django 5.2 / DRF API. Four role types: CIVA operator, cooperative manager (role key `coop_admin`), member, vendor.
 - `web/` — React 18 + Vite + TypeScript public site and role portals.
-- `docs/PLAN.md` — the phased build plan, domain model and Phase 1 scope.
+- `docs/PLAN.md` — the production system plan (users, tables, APIs, hosting and phases); replaces the earlier Phase 1/2 plan.
 
 ## What exists in Phase 1
 

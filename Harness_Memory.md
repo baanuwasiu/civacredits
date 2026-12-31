@@ -36,17 +36,24 @@ CIVA is **not** CMSMCS and must not be presented as integrated with it.
 
 - **Updated:** 2026-12-31
 - **Repo:** `https://github.com/baanuwasiu/civacredits.git` — branch `main`.
-- **Git state:** clean, tracking `origin/main`; last feature commit `248b9db`; memory
-  file committed and pushed.
-- **Phase:** Phase 1 foundation built. Phase 2A has not started.
-- **Verification:** 11 Django API tests pass; TypeScript and Vite build pass.
+- **Git state:** clean, tracking `origin/main`; last feature commit `248b9db`; plan
+  commit `0f5cf7f`; memory file committed and pushed.
+- **Approved baseline:** the public landing page only. The existing Django backend is a
+  prototype and is not a constraint on the production design.
+- **Phase:** production planning complete; Phase 0 has not started. See `docs/PLAN.md`.
+- **Verification:** the prototype has 11 Django API tests passing; that is not
+  acceptance of the production schema.
 - **Local runtime note:** the API targets Django 5.2 LTS in `requirements.txt`. The
   live smoke tests in this workspace used an existing Django 4.2 runtime because
   PyPI installs stalled. Re-run on Django 5.2 before production.
 
 ## Where we left off
 
-The latest code work was the public landing page and its motion tuning:
+The newest work is the production plan. `docs/PLAN.md` now defines the production users,
+tables, connections, APIs, cPanel/Node architecture, settlement rules and a fresh phase
+sequence starting at Phase 0. The current backend is explicitly treated as a prototype.
+
+The latest code work before planning was the public landing page and its motion tuning:
 
 - Public route `/`: landing page; `/login`: shared sign-in; `/app/*`: role portals.
 - Hero monthly-credit example: **₦500,000**; the platform minimum monthly line remains
@@ -62,6 +69,7 @@ The latest code work was the public landing page and its motion tuning:
 ## Recent changes
 
 ```
+0f5cf7f docs: rewrite production system plan from landing baseline
 248b9db fix: keep non-market motion; set hero monthly credit to 500k
 d80e34d feat: animate only the market cards on scroll
 1c1ef41 feat: add landing scroll motion and colour the loop cards
@@ -85,18 +93,18 @@ d80e34d feat: animate only the market cards on scroll
 - `web/src/components/LandingMotion.tsx` — `Reveal` and `CountUp`.
 - `web/src/landing.css` — landing page and card-mockup styling.
 - `web/public/brand/` — orange-V web logos.
-- `docs/PLAN.md` — phased build plan and domain model.
+- `docs/PLAN.md` — current production system plan: users, tables, connections, APIs,
+  cPanel/Node hosting, money rules and phase plan.
 - `docs/screens/` — current screenshots (landing, role portals, registration).
 
 ## Roles and naming
 
-- `operator` — CIVA internal operator.
-- `coop_admin` — cooperative manager (UI label: **Cooperative manager**).
-- `member` — cooperative member.
-- `vendor` — verified vendor.
+The prototype uses `operator`, `coop_admin`, `member` and `vendor`. The production plan
+replaces `operator` with `civa_staff` and an access level of `admin`, `ops` or `finance`;
+public roles are `coop_manager`, `member` and `vendor`. Public `/login` is for the three
+public roles; `/admin` is the separate CIVA staff console.
 
-One primary role per user in the current build. The public/internal sign-in split
-(`/admin` for CIVA operators) is still an open decision.
+One primary role per user at launch. A cooperative store uses a separate vendor account.
 
 ## Setup & commands
 
@@ -127,16 +135,17 @@ Source-controlled API tests stay in `backend/apps/accounts/tests.py`.
 
 ## Next actions
 
-- [ ] Phase 2A: vendor catalogue/products, member storefront, credit reservation at
-      checkout. Then coupons and direct-fulfilment fallback.
-- [ ] Decide signed-agreement document upload/e-sign.
-- [ ] Decide whether managers can add/invite members directly.
-- [ ] Decide `/admin` split for CIVA operators.
-- [ ] Decide whether unused monthly credit expires (current UI/assumption: yes).
-- [ ] Re-run the suite on Django 5.2 LTS once the environment can install it.
+- [ ] Confirm the nine open decisions at the end of `docs/PLAN.md` (settlement scope,
+      database, delivery, coupons, direct fulfilment, staff roles, store account,
+      minimum line, multi-role accounts).
+- [ ] Run the cPanel hosting audit: database engine/version, Python, Node, SMTP and cron.
+- [ ] Build Phase 0 (platform, auth, `/admin`, Node mail worker, cron, backups).
+- [ ] Do not continue the Phase 2A feature work on the prototype schema.
+- [ ] Keep the landing page frozen while the backend is replaced.
 
 ## Known issues / caveats
 
+- The current backend/schema is a prototype; the production plan supersedes it.
 - CIVA and `civa_credit` are separate folders; `civa_credit` is not this repo.
 - Do not re-introduce CMSMCS integration or “system of record” claims.
 - The responsive web layout is tested down to 500 px; true mobile apps are Phase 6.
