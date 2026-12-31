@@ -16,7 +16,7 @@ import type { LucideIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-import { CountUp, Reveal } from "../components/LandingMotion";
+import { Reveal } from "../components/LandingMotion";
 import "../landing.css";
 
 const NAV_LINKS = [
@@ -31,12 +31,7 @@ const STEPS = [
   {
     number: "01",
     title: "The cooperative sets the line.",
-    copy: (
-      <>
-        Managers approve the member and set the monthly limit within the cooperative&apos;s
-        recovery capacity. The CIVA minimum is <CountUp value={100000} prefix="₦" duration={1200} />.
-      </>
-    ),
+    copy: "Managers approve the member and set the monthly limit within the cooperative's recovery capacity. The CIVA minimum is ₦100,000.",
   },
   {
     number: "02",
@@ -202,7 +197,7 @@ export default function LandingPage() {
         <section className="lp-stat-band text-cream">
           <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
             <div className="grid gap-10 lg:grid-cols-[0.84fr_1.16fr] lg:gap-16">
-              <Reveal>
+              <div>
                 <div className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-orange">
                   <span className="h-px w-5 bg-orange" />
                   The market
@@ -216,7 +211,7 @@ export default function LandingPage() {
                   Millions of Nigerians already belong to cooperatives. Their credit is approved.
                   What has been missing is a reliable place to spend it.
                 </p>
-              </Reveal>
+              </div>
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <Stat value={370} suffix="k+" label="Registered cooperative societies" />
@@ -232,19 +227,17 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <Reveal delay={200}>
-              <p className="mt-10 border-t border-white/10 pt-4 text-[11px] leading-relaxed text-cream/35">
-                Source: Federal Ministry of Agriculture and Food Security, 10 July 2026. Figures are
-                national estimates.
-              </p>
-            </Reveal>
+            <p className="mt-10 border-t border-white/10 pt-4 text-[11px] leading-relaxed text-cream/35">
+              Source: Federal Ministry of Agriculture and Food Security, 10 July 2026. Figures are
+              national estimates.
+            </p>
           </div>
         </section>
 
         {/* How it works */}
         <section id="how-it-works" className="scroll-mt-24 bg-[#fbf8f1]">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-            <Reveal className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-16">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-16">
               <div>
                 <div className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-teal">
                   <span className="h-px w-5 bg-orange" />
@@ -260,44 +253,40 @@ export default function LandingPage() {
                 The cooperative keeps the member and the credit relationship. CIVA sits between
                 that approved limit and the places it can be spent.
               </p>
-            </Reveal>
+            </div>
 
             <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-ink/10 bg-ink/10 sm:grid-cols-2 xl:grid-cols-4">
-              {STEPS.map((step, index) => (
-                <Reveal key={step.number} className="h-full" delay={index * 90}>
-                  <article className="h-full bg-white p-6 sm:p-7">
-                    <div className="flex items-center justify-between">
-                      <span className="font-display text-lg italic text-orange">{step.number}</span>
-                      <span className="h-px w-8 bg-orange/30" />
-                    </div>
-                    <h3 className="mt-8 max-w-[15rem] font-display text-2xl leading-[1.02] tracking-[-0.035em] text-ink">
-                      {step.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-ink/55">{step.copy}</p>
-                  </article>
-                </Reveal>
+              {STEPS.map((step) => (
+                <article key={step.number} className="bg-white p-6 sm:p-7">
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-lg italic text-orange">{step.number}</span>
+                    <span className="h-px w-8 bg-orange/30" />
+                  </div>
+                  <h3 className="mt-8 max-w-[15rem] font-display text-2xl leading-[1.02] tracking-[-0.035em] text-ink">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink/55">{step.copy}</p>
+                </article>
               ))}
             </div>
 
-            <Reveal delay={120}>
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-                <p className="flex items-center gap-2 text-xs font-semibold text-teal">
-                  <ShieldCheck size={15} />
-                  No chasing. No new lending product. One clean monthly loop.
-                </p>
-                <Link to="/login" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-teal transition hover:text-orange">
-                  Sign in to your workspace
-                  <ArrowRight size={14} />
-                </Link>
-              </div>
-            </Reveal>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+              <p className="flex items-center gap-2 text-xs font-semibold text-teal">
+                <ShieldCheck size={15} />
+                No chasing. No new lending product. One clean monthly loop.
+              </p>
+              <Link to="/login" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-teal transition hover:text-orange">
+                Sign in to your workspace
+                <ArrowRight size={14} />
+              </Link>
+            </div>
           </div>
         </section>
 
         {/* Roles */}
         <section className="bg-paper">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-            <Reveal className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-16">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-16">
               <div>
                 <div className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-teal">
                   <span className="h-px w-5 bg-orange" />
@@ -313,10 +302,9 @@ export default function LandingPage() {
                 The cooperative manages the member and the limit. The member spends. The vendor
                 fulfils. CIVA keeps the credit, order and settlement legible.
               </p>
-            </Reveal>
+            </div>
 
             <div className="mt-14 grid gap-4 xl:grid-cols-3">
-              <Reveal className="h-full">
                 <article
                   id="cooperatives"
                   className="scroll-mt-28 flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-teal-deeper p-7 text-cream shadow-card sm:p-8"
@@ -347,9 +335,7 @@ export default function LandingPage() {
                   Register your cooperative
                 </RoleLink>
                 </article>
-              </Reveal>
 
-              <Reveal className="h-full" delay={90}>
                 <article
                   id="members"
                   className="scroll-mt-28 flex h-full flex-col rounded-[1.75rem] bg-teal p-7 text-cream shadow-card sm:p-8"
@@ -378,9 +364,7 @@ export default function LandingPage() {
                 />
                 <RoleLink to="/register/member" tone="teal">Join your cooperative</RoleLink>
                 </article>
-              </Reveal>
 
-              <Reveal className="h-full" delay={180}>
                 <article
                   id="vendors"
                   className="scroll-mt-28 flex h-full flex-col rounded-[1.75rem] bg-orange p-7 text-ink shadow-card sm:p-8"
@@ -409,7 +393,6 @@ export default function LandingPage() {
                 />
                 <RoleLink to="/register/vendor" tone="orange">Register your store</RoleLink>
                 </article>
-              </Reveal>
             </div>
           </div>
         </section>
@@ -419,7 +402,7 @@ export default function LandingPage() {
           <div className="pointer-events-none absolute -right-40 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -left-40 bottom-0 h-[26rem] w-[26rem] rounded-full bg-teal/25 blur-3xl" />
           <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_1fr] lg:gap-20">
-            <Reveal>
+            <div>
               <div className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-orange">
                 <span className="h-px w-5 bg-orange" />
                 The CIVA promise
@@ -437,19 +420,17 @@ export default function LandingPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-orange" />
                 Head Office: Central Business District (CBD), FCT - Abuja
               </div>
-            </Reveal>
+            </div>
 
             <div className="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2">
-              {PROMISES.map((promise, index) => {
+              {PROMISES.map((promise) => {
                 const Icon = promise.icon;
                 return (
-                  <Reveal key={promise.title} className="h-full" delay={index * 80}>
-                    <article className="h-full bg-teal-deeper p-6 sm:p-7">
-                      <Icon size={19} className="text-orange" strokeWidth={1.8} />
-                      <h3 className="mt-5 font-display text-xl leading-tight text-cream">{promise.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-cream/55">{promise.copy}</p>
-                    </article>
-                  </Reveal>
+                  <article key={promise.title} className="h-full bg-teal-deeper p-6 sm:p-7">
+                    <Icon size={19} className="text-orange" strokeWidth={1.8} />
+                    <h3 className="mt-5 font-display text-xl leading-tight text-cream">{promise.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-cream/55">{promise.copy}</p>
+                  </article>
                 );
               })}
             </div>
@@ -459,7 +440,6 @@ export default function LandingPage() {
         {/* CTA + contact */}
         <section id="contact" className="scroll-mt-24 bg-paper">
           <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-            <Reveal>
             <div className="lp-cta-band relative overflow-hidden rounded-[2rem] px-6 py-10 text-cream sm:px-10 sm:py-14 lg:px-14">
               <img src="/brand/swoosh.png" alt="" className="lp-cta-swoosh" aria-hidden="true" />
               <div className="relative grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
@@ -510,7 +490,6 @@ export default function LandingPage() {
                 </div>
               </div>
             </div>
-            </Reveal>
           </div>
         </section>
       </main>
@@ -632,7 +611,7 @@ function HeroVisual() {
           <span className="lp-chip" />
         </div>
         <div className="lp-credit-label">Monthly credit</div>
-        <CountUp value={150000} prefix="₦" duration={1600} className="lp-credit-amount" />
+        <div className="lp-credit-amount">₦150,000</div>
         <div className="lp-credit-note">Approved by your cooperative</div>
         <div className="lp-credit-divider" />
         <div className="lp-credit-row">
@@ -674,18 +653,22 @@ function Stat({
   decimals?: number;
   delay?: number;
 }) {
+  const formatter = new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+
   return (
-    <Reveal className="h-full" delay={delay}>
-      <div className="h-full rounded-2xl border border-white/10 bg-white/[0.035] p-5">
-        <CountUp
-          value={value}
-          prefix={prefix}
-          suffix={suffix}
-          decimals={decimals}
-          className="font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-none tracking-[-0.06em] text-orange"
-        />
-        <div className="mt-3 max-w-[11rem] text-xs leading-relaxed text-cream/55">{label}</div>
+    <Reveal
+      className="h-full rounded-2xl border border-white/10 bg-white/[0.035] p-5"
+      delay={delay}
+    >
+      <div className="font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-none tracking-[-0.06em] text-orange tabular-nums">
+        {prefix}
+        {formatter.format(value)}
+        {suffix}
       </div>
+      <div className="mt-3 max-w-[11rem] text-xs leading-relaxed text-cream/55">{label}</div>
     </Reveal>
   );
 }
