@@ -11,7 +11,8 @@ Head Office: Central Business District (CBD), FCT - Abuja. Phone: +234 803 156 0
 > **Planning baseline (2026-12-31):** the public landing page is the approved surface.
 > The Phase 1 backend below is a prototype and is not the production schema. The
 > production plan — users, tables, APIs, cPanel/Node hosting and phases — is in
-> [`docs/PLAN.md`](docs/PLAN.md). Phase 0 is the next step.
+> [`docs/PLAN.md`](docs/PLAN.md). The target stack is Django 6.1 and MariaDB 11.4 on
+> the production cPanel subscription, developed locally first. Phase 0 is the next step.
 
 ## Repository
 
@@ -26,7 +27,7 @@ Head Office: Central Business District (CBD), FCT - Abuja. Phone: +234 803 156 0
 - Required recovery-agreement reference before a cooperative can offer credit.
 - Member self-registration and cooperative-admin approval.
 - Monthly credit cycles, member credit accounts and an append-only ledger.
-- Minimum monthly credit line of **₦100,000**.
+- Minimum monthly credit line of **₦50,000** during development.
 - Vendor self-registration and operator verification.
 - Role dashboards for operators, cooperative managers, members and vendors.
 - Audit log for approvals and credit-limit changes.

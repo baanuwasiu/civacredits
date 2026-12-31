@@ -69,7 +69,7 @@ export default function RegisterMemberPage() {
       >
         <SuccessPanel
           title="Waiting for cooperative approval."
-          message="You can sign in now to see your status. Once approved, your cooperative manager will set the monthly credit line; the CIVA minimum is ₦100,000."
+          message="You can sign in now to see your status. Once approved, your cooperative manager will set the monthly credit line; the CIVA minimum is ₦50,000."
         />
       </PublicFrame>
     );

@@ -117,7 +117,7 @@ class Command(BaseCommand):
                 "state": "FCT",
                 "area": "Maitama",
                 "status": Member.Status.ACTIVE,
-                "limit": 100000,
+                "limit": 50000,
             },
             {
                 "email": "member4@civacredits.test",

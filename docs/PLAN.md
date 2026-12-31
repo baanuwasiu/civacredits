@@ -1,308 +1,267 @@
 # CIVACredits — System Plan
 
 **Baseline:** the public landing page is the only approved surface. The existing Django
-backend is treated as a prototype: its tables and APIs are not a constraint on this
-design. Reuse only what fits.
+backend remains a prototype and is not a constraint on this design.
 
 **Prepared:** 2026-12-31  
-**Hosting:** cPanel with Django and Node available  
-**Product:** cooperative-powered commerce, with monthly credit, local vendors, CIVA
-direct fulfilment and cooperative settlement.
+**Development:** local machine first  
+**Production target:** cPanel with Django, MariaDB and Node
 
-CIVA is the operations company and the client. The cooperative remains the lender of
+CIVA is the operating company and the client. The cooperative remains the lender of
 record. CIVA is the marketplace and settlement layer. CIVA does not lend, does not hold
 member funds and does not chase members.
+
+The cooperative's own store is **not part of this project**. CIVA does not list, manage,
+settle or integrate with a cooperative store. CMSMCS handles the cooperative's internal
+management separately. CIVA members shop verified local vendors, with **CIVA direct** as
+the fallback when a vendor cannot fulfil.
+
+> The CIVA-direct model was the original concept: receive the member order, buy the goods
+> with the revolving capital, and deliver. Local vendors were introduced later to make
+> fulfilment easier and widen economic participation. CIVA direct remains a first-class
+> fallback, not a cosmetic extra.
 
 ---
 
 ## 1. Fixed business rules
 
-1. **The cooperative owns the credit.** It approves members, sets monthly limits within
-   its recovery capacity and owns recovery.
-2. **Minimum monthly credit line:** ₦100,000 per member. The landing page uses a
-   ₦500,000 illustrative balance; that is an example, not the minimum.
+1. **The cooperative owns the credit.** It approves members, sets each member's monthly
+   limit within its recovery capacity, and owns recovery.
+2. **Minimum monthly credit line: ₦50,000 per member during development.** The landing
+   hero's ₦500,000 is an illustrative limit, not the minimum.
 3. **Signed recovery terms before commitment.** No cooperative activation and no member
    limit until the signed agreement record exists.
-4. **The limit is a capacity check.** The sum of member limits in a cycle must not exceed
-   the cooperative's confirmed recovery capacity.
-5. **One monthly cycle.** Credit is valid for that cycle only. Unused credit expires.
-6. **CIVA does not chase members.** The Recovery Report is the cooperative's recovery
-   tool. CIVA expects settlement when due. Overdue cooperative settlement blocks new
-   credit; it does not trigger member chasing.
-7. **One order = one supplier.** A multi-vendor checkout produces one order per supplier
-   (plus a shared checkout reference).
-8. **Store first, then local vendors, then CIVA direct.** The cooperative store is vendor
-   zero. External vendors are the next supply route; CIVA direct is the backstop.
-9. **CIVA earns from external supply, not the store.** 3% vendor commission on goods and
-   direct-fulfilment contribution. The cooperative store carries 0% commission.
-10. **Coupons are CIVA-funded.** The vendor is paid on pre-coupon goods; the member's
-    credit is reduced by the coupon; CIVA books the discount as a marketing cost.
-11. **Vendors are paid on the agreed cycle or through early payout at a discount.**
-    The discount is CIVA's fee for early settlement of the payable.
-12. **CIVA direct is a procurement route, not a fleet.** CIVA sources and arranges
-    delivery through third parties.
-13. **Two login areas.** Public sign-in for cooperative managers, members and vendors.
-    CIVA staff have a separate admin sign-in at `/admin`.
-14. **No member stored funds.** The credit balance is an authorisation ledger, not
-    e-money. CIVA may hold cooperative settlement funds in transit and working capital,
-    but it does not hold member wallets.
+4. **Limits sit inside capacity.** The sum of member limits in a cycle may not exceed the
+   cooperative's confirmed monthly recovery capacity.
+5. **One monthly cycle.** Credit is valid for that cycle; unused credit expires.
+6. **CIVA does not chase members.** The month-end Recovery Report is the cooperative's
+   tool. CIVA expects settlement when due. Overdue settlement blocks new credit.
+7. **One order = one supplier.** A multi-supplier checkout produces one order per supplier
+   under a shared checkout reference.
+8. **Vendors first; CIVA direct when a vendor cannot supply.** If the vendor rejects,
+   cannot deliver, is out of stock or the location has no vendor, CIVA direct fulfils at
+   the same member price where possible.
+9. **No cooperative store.** The cooperative's own store is outside CIVA altogether.
+10. **CIVA earns from external supply.** Default 3% commission on vendor goods; CIVA
+    direct earns its direct contribution margin after product and delivery cost. There is
+    no store commission because there is no cooperative store.
+11. **CIVA direct is a procurement route.** CIVA buys the goods with revolving capital and
+    arranges delivery. It is not a warehouse or a fleet.
+12. **Vendors are paid at month-end, or earlier at a discount.** The discount is CIVA's
+    fee for advancing the payable.
+13. **Coupons are a later feature.** They are not in the current schema, APIs or phases.
+    When introduced, CIVA will bear the discount.
+14. **Delivery and pickup are not finalised.** A member chooses pickup or delivery at
+    checkout, but the pickup workflow, delivery fee, provider and third-party delivery
+    integration are deferred. No delivery logic is built in the current phases.
+15. **Two sign-in areas.** Public sign-in for cooperative managers, members and vendors;
+    separate CIVA staff sign-in at `/admin`.
+16. **No member stored funds.** Credit is an authorisation ledger, not e-money. CIVA does
+    not hold member wallets.
+17. **No CMSMCS integration.** CIVA and CMSMCS stay separate products.
 
-### Proposed money rule (needs owner confirmation)
+### Settlement rule
 
-- Cooperative store purchases: credit is recorded and reported, but CIVA does not bill
-  the cooperative. The store's sale belongs to the cooperative, so the member's recovery
-  for that sale is internal to the cooperative.
-- External vendor and CIVA-direct purchases: CIVA bills the cooperative for the member
-  credit used, net of CIVA-funded coupons, plus any member-facing delivery charge.
-- CIVA pays the external vendor/direct supplier and keeps the commission/direct
-  contribution.
-- Coupon and delivery accounting follows the rules above.
-
-This keeps CIVA out of the cooperative's store proceeds and makes the monthly settlement
-line exactly the CIVA-supplied portion of member credit.
+There is no cooperative-store carve-out. CIVA bills the cooperative for the member credit
+used on vendor and CIVA-direct orders. CIVA pays the external vendor or direct supplier
+and keeps the commission or direct contribution. The cooperative recovers the credit
+from its members and settles CIVA when due.
 
 ---
 
 ## 2. Users and permissions
 
-One **primary role** per user at launch. If the same person runs the store and the
-cooperative, create a separate vendor account for the store.
+Public roles are fixed at launch. CIVA internal roles are dynamic permission groups, so
+more roles can be added without a schema change.
 
-| User | Portal | Scope and permissions |
+| User | Portal | Scope |
 |---|---|---|
 | Public visitor | Public site | Landing, registration, sign-in |
-| **Cooperative manager** | Public app | Register the cooperative, upload/accept agreements, invite or approve members, set recovery capacity and monthly limits, view cycles/Recovery Reports, record settlement payments |
-| **Member** | Public app | Register under a cooperative code, view balance, shop, place orders, use eligible coupons, confirm delivery, view order history and statements |
-| **Vendor** | Public app | Register a store, manage products/stock, accept or reject orders, fulfil/deliver, view payables/payouts, request early payout |
-| Cooperative store operator | Public app (vendor role, `kind=cooperative_store`) | Manage the cooperative store catalogue and fulfil store orders |
-| **CIVA Ops** | `/admin` | Verify cooperatives/vendors, manage orders, disputes, direct sourcing, catalogue/coupons, support |
-| **CIVA Finance** | `/admin` | Verify settlements, approve/mark vendor payouts, review financial ledger and reports |
-| **CIVA Admin** | `/admin` | Everything, internal staff accounts, platform settings, audit |
+| **Cooperative manager** | Public app | Register the cooperative, upload agreements, invite/approve members, set recovery capacity and member limits, view cycles/Recovery Reports, record settlement payments |
+| **Member** | Public app | Register under a cooperative code, view balance, shop, place orders, confirm delivery, view statements |
+| **Vendor** | Public app | Register a business, manage products/stock, accept or reject orders, fulfil/deliver, view payables/payouts, request early payout |
+| **CIVA Administrator** | `/admin` | Everything: staff, settings, all modules, all financial actions |
+| **CIVA Accountant** | `/admin` | Finance: settlements, payouts, financial ledger, reconciliation, financial reports |
+| **CIVA Operations** (suggested) | `/admin` | Verification, catalogue, orders, CIVA-direct sourcing, disputes, support |
+| CIVA Auditor (optional) | `/admin` | Read-only audit/report access |
 
 Rules:
 
-- CIVA staff accounts are created internally only; there is no public staff registration.
-- A cooperative may have more than one manager; one is primary.
-- A user can be manager for one cooperative at launch. Vendor users belong to one vendor;
-  a cooperative store has its own vendor user.
-- Public `/login` rejects CIVA staff. `/admin/login` rejects public roles.
-- API permissions are scoped by cooperative, vendor, member and staff role. CIVA Finance
-  and CIVA Ops cannot silently promote themselves to full admin.
+- CIVA Administrator is a Django permission group, not a hard-coded enum. Start with
+  Administrator, Accountant and Operations; add an Auditor or other role later.
+- CIVA staff accounts are created internally only. No public staff registration.
+- Public `/login` rejects CIVA staff; `/admin/login` rejects public roles.
+- A cooperative may have multiple managers, one primary.
+- One primary role per user at launch. A vendor account belongs to one vendor.
+- CIVA direct is operated by CIVA Operations, not by a vendor login.
 
 ---
 
-## 3. Production architecture on cPanel
+## 3. Development and production architecture
 
-### Domains and routes
+### Development
 
-- **`civacredits.com`** — Node frontend server:
-  - `/` public landing
-  - `/login`, `/register/*` public onboarding
-  - `/app/*` cooperative manager, member and vendor portals
-  - `/admin/*` CIVA internal console (separate frontend build, separate sign-in)
-- **`api.civacredits.com`** — Django API:
-  - `/api/v1/*`
-  - `/health/`
-  - `/django-admin/` for emergency/technical Django admin (restricted)
-- No CIVA admin link on the public landing or public sign-in.
+Develop locally with the production stack as close as practical:
 
-### Node responsibilities
+- Latest stable Django (currently **Django 6.1.4**) with Python 3.12+.
+- **MariaDB 11.4.14-MariaDB-cll-lve** locally and in production, so migrations,
+  transactions, ordering and locking behave the same.
+- Node for the frontend build and the separate email service.
+- SQLite is acceptable only for isolated unit tests; it is not the migration target.
+- Do not use PostgreSQL-specific DDL or behaviour. The prototype's `psycopg` setup is not
+  the production path.
 
-Node is used for the frontend and email services, not for business logic.
+### Production target (informational)
 
-1. **Web server** — serves the public/portals build at `/` and the CIVA admin build at
-   `/admin`; handles SPA fallback and security headers.
-2. **Mail worker** — a Node process/cron job using Nodemailer. It leases queued email
-   jobs from Django through an internal HTTP API, renders the Node-owned email templates,
-   sends through SMTP, and reports success/failure back. It has no public web route.
+This is the deployment target, not a prerequisite for starting development.
 
-### Django responsibilities
+- **Django** on cPanel `Setup Python App` — latest Django line.
+- **MariaDB 11.4.14-MariaDB-cll-lve** — cPanel database.
+- **Node.js** on cPanel for the frontend server and the email service.
+- `civacredits.com` — Node frontend server:
+  - `/` public landing, `/login`, `/register/*`
+  - `/app/*` manager, member and vendor portals
+  - `/admin/*` CIVA staff console (separate frontend build and sign-in)
+- `api.civacredits.com` — Django API and restricted Django admin.
+- `mail.civacredits.com` — separate Node mailer app (only server-to-server calls).
+- cPanel SMTP for mail, sent through Node.
+- Django cron job for scheduled cycle work (e.g. daily cycle generation/reminders).
+- No Redis/Celery is required. Build the email service the same way as the NCSP
+  subscription's Node mailer: Express + Nodemailer, cPanel SMTP, a shared service token,
+  and Django calling it over HTTP.
 
-All business logic, permissions, calculations, credit ledger, orders, settlements,
-financial ledger and audit are in Django. Django does not send email directly; it writes
-`email_outbox` rows inside the same transaction as the business action.
+### Email service
 
-### Database
+The Node mail service is separate from the frontend and is never called by browsers.
 
-- Prefer **PostgreSQL 14+** if the cPanel plan provides it.
-- If the cPanel host only has the older PostgreSQL (the same host that runs CMSMCS on
-  PostgreSQL 10.23), use **MySQL 8 / MariaDB 10.6+** instead. Do not run Django 5.2
-  against PostgreSQL 10.23.
-- InnoDB/transactional tables, UTF-8, decimal money fields, `select_for_update` for
-  credit reservations, order confirmations, cycle close and payouts.
+- Django calls endpoints such as `POST /mail/send/notification`, `/send/welcome`,
+  `/send/password-reset` and `/send/otp` with a `SERVICE_TOKEN`.
+- Node renders the templates and sends through the cPanel mailbox.
+- Node returns clear SMTP errors; Django logs them. A failed email must not roll back the
+  business action that triggered it.
+- Configure SPF, DKIM and DMARC.
+- No `email_outbox` or polling worker is required for launch. If retry/reporting becomes
+  necessary, add a queue later without changing the mail-service contract.
 
-### Jobs
+### Authentication and security
 
-There is no Redis/Celery requirement.
-
-- **Email worker cron:** every minute, Node leases and sends queued mail.
-- **Django cron:** daily/period jobs (cycle rollover, due notifications, reporting).
-- Month-end cycle close is an explicit operator action, not a silent background change.
-
-### File storage
-
-- **Private:** agreements, KYC, settlement proof, payout proof, delivery proof.
-  Store outside the public webroot; serve only through authorised Django views.
-- **Public:** product images. Serve from a media directory or, preferably for scale, an
-  S3-compatible bucket/CDN.
-- Do not put private files under a public `/media/` URL.
-
-### Authentication
-
-- Public accounts: manager, member, vendor. CIVA staff: separate admin sign-in.
-- JWT access token in memory + refresh token in an HttpOnly same-site cookie. Short
-  access lifetime, rotation, revocation on logout/role change.
-- CIVA staff 2FA, login notifications and a separate rate limit.
-- Public registration and login endpoints are rate-limited.
-- CORS is limited to the frontend origin; no wildcard.
-
-### Email
-
-- Node worker uses Nodemailer and an SMTP provider (cPanel mailbox or a transactional
-  provider). Configure SPF, DKIM and DMARC for `civacredits.com`.
-- Email types: registration received, manager approval decisions, agreements, password
-  reset, order updates, delivery/confirmation, recovery report available, settlement
-  due, vendor payout advice.
-- Recovery reminders go to the cooperative manager, not individual members. CIVA does
-  not send member chasing mail.
-
-### Security and data protection
-
-- Least-privilege roles, object-level scoping, rate limits, account lockout and audit
-  logs for every approval, limit, settlement, payout and role change.
-- CIVA staff use 2FA; staff account creation is internal only.
-- Member employment, staff-number and KYC data are sensitive. Treat them under the
-  Nigeria Data Protection Act (NDPA): purpose limitation, access controls, retention
-  rules, a privacy notice and a data-processing agreement with cooperatives.
-- Bank details are masked in the UI and visible only to the vendor and authorised
-  CIVA Finance/Ops staff.
-- Financial mutations run in transactions, use idempotency keys and never rely on a
-  client-calculated amount. Credit and money calculations are server-side.
-- Back up the database, private documents and media; test a restore before launch.
+- Public and CIVA staff sign-in are separate endpoints and separate frontend builds.
+- JWT access token in memory plus an HttpOnly refresh cookie; rotation and revocation.
+- CIVA staff 2FA, rate limits, audit on every privileged action.
+- Object-level scoping for cooperative, member, vendor and staff roles.
+- CORS restricted to the frontend origin.
+- Member employment, staff-number and KYC data are sensitive under the NDPA: purpose
+  limitation, access control, retention, privacy notice and a data-processing agreement
+  with each cooperative.
+- Bank details are masked in the UI and visible only to the vendor and authorised finance
+  staff.
+- Money and credit calculations are server-side; financial mutations are transactional
+  and idempotent.
 
 ---
 
 ## 4. Data model
 
-Money is `Decimal(14,2)` in NGN. Public records use readable codes (cooperative code,
-order number, payout reference). Financial history is append-only; approvals and
-financial records are not hard-deleted.
+Money is `Decimal(14,2)` in NGN. Use readable codes for cooperatives, orders and payout
+references. Financial history is append-only; approvals and money records are not
+hard-deleted.
 
 ### 4.1 Identity and agreements
 
 - **users** — email, phone, full name, password hash, primary_role
   (`civa_staff`, `coop_manager`, `member`, `vendor`), is_active, email_verified_at,
   last_login, timestamps.
-- **civa_staff** — user (1:1), access_level (`admin`, `ops`, `finance`), is_active,
-  two-factor fields.
+- **civa_staff** — user (1:1), is_active, 2FA fields, Django permission groups.
 - **cooperatives** — name, registration number, unique code, segment, state, LGA, city,
-  address, contact email/phone, status (`pending`, `active`, `rejected`, `suspended`),
-  recovery due day, verified_by/at, rejection reason, timestamps.
+  address, contact email/phone, status, recovery due day, verified_by/at, timestamps.
 - **cooperative_managers** — user, cooperative, is_primary, status, created_at.
 - **members** — user (1:1), cooperative, staff_id, employer, department, state/city/area,
-  status (`pending`, `active`, `rejected`, `suspended`), approved_by/at, rejection reason.
-- **vendors** — user (1:1), cooperative (nullable; required for a cooperative store),
-  kind (`cooperative_store`, `local_vendor`), business name, category, contact, phone,
-  state/LGA/city/address, status, commission rate, payment terms, early-payout discount,
-  verified_by/at, rejection reason.
-- **vendor_service_areas** — vendor, state, city, area, delivery fee, active.
+  status, approved_by/at, rejection reason.
+- **vendors** — user (1:1), business name, category, contact, phone, state/LGA/city/address,
+  status, commission rate, payment terms, early-payout discount, verified_by/at,
+  rejection reason. No cooperative link and no store kind.
+- **vendor_service_areas** — vendor, state, city, area, active.
 - **vendor_bank_accounts** — vendor, bank, account name/number, is_default, verified_by/at.
-  Bank details are visible only to the vendor and authorised CIVA finance/ops.
-- **documents** — owner, storage key, original name, MIME type, size, visibility
-  (`private`/`public`), checksum, uploaded_by, created_at.
+- **documents** — owner, storage key, name, MIME type, size, visibility, checksum,
+  uploaded_by, created_at.
 - **cooperative_agreements** — cooperative, type (`master`, `recovery`), version, status,
   document, signed_at, effective_from, verified_by/at.
 - **vendor_agreements** — vendor, version, status, document, signed_at, verified_by/at.
 
 ### 4.2 Credit and recovery
 
-- **credit_cycles** — cooperative, period start/end (calendar month), status
-  (`open`, `closed`), recovery_capacity_amount, capacity verified_by/at, due_date,
-  closed_at, timestamps. Unique: cooperative + period_start.
-- **member_credit_accounts** — cycle, member, limit_amount, reserved_amount, spent_amount,
-  timestamps. `available = limit − reserved − spent`. Unique: cycle + member.
+- **credit_cycles** — cooperative, period start/end, status (`open`, `closed`),
+  recovery_capacity_amount, capacity verified_by/at, due_date, closed_at.
+- **member_credit_accounts** — cycle, member, limit_amount, reserved_amount, spent_amount.
+  `available = limit − reserved − spent`.
 - **credit_ledger_entries** — account, type (`limit_set`, `limit_adjusted`, `reservation`,
-  `release`, `spend`, `refund`, `adjustment`), delta_limit, delta_reserved, delta_spent,
-  order (nullable), reference, idempotency key, note, created_by, created_at.
-  Append-only.
-- **cooperative_settlements** — cooperative, cycle, amount_due, due_date, status
-  (`pending`, `partial`, `paid`, `overdue`, `disputed`), verified_by/at. One per cycle.
+  `release`, `spend`, `refund`, `adjustment`), deltas, order, reference, idempotency key,
+  note, created_by, created_at. Append-only.
+- **cooperative_settlements** — cooperative, cycle, amount_due, due_date, status,
+  verified_by/at. Covers all credit spent in the cycle.
 - **settlement_payments** — settlement, amount, paid_at, bank reference, proof document,
   recorded_by, verified_by, status.
-- **recovery_reports** — cycle/settlement, generated_at, generated_by, file document,
-  snapshot JSON, status.
+- **recovery_reports** — cycle/settlement, generated_at, generated_by, file, snapshot,
+  status.
 
 Cycle rules:
 
-- A cooperative manager submits the cycle's recovery capacity before limits are set.
-- The sum of active member limits in the cycle cannot exceed that capacity.
-- Limits are set per member; minimum ₦100,000.
-- Order placement reserves; cancellation releases; confirmed delivery converts reserved
-  to spent; returns/credit notes post corrections.
-- A cycle cannot close while any order in it is still open. In-flight orders keep the
-  cycle open or must be reassigned/cancelled.
-- Closing creates the Recovery Report and the settlement obligation for CIVA-supplied
-  spend only. The store portion is reported but not billed by CIVA.
+- Capacity is confirmed before member limits are set.
+- Sum of active limits cannot exceed the cycle's recovery capacity.
+- Minimum limit is ₦50,000 during development.
+- Order placement reserves; cancellation/rejection releases; confirmation converts
+  reserved to spent; returns post corrections.
+- A cycle cannot close with open orders. In-flight orders must finish or be reassigned.
+- Closing creates the Recovery Report and the settlement obligation.
 - Overdue settlement blocks new limits/orders for that cooperative.
 
-### 4.3 Catalogue and coupons
+### 4.3 Catalogue
 
 - **categories** — name, slug, parent, active.
-- **products** — vendor (nullable for CIVA direct), fulfilment mode, category, name,
-  slug, description, unit, price, cost_price, stock_qty, status, active, timestamps.
+- **products** — optional vendor (null means a CIVA-direct item), fulfilment mode
+  (`vendor`, `civa_direct`), category, name, slug, description, unit, price, cost price,
+  stock quantity, status, active, timestamps.
 - **product_images** — product, document, alt, sort order.
-- **coupons** — name, code (optional), funding source (`civa`), discount type
-  (`percentage`, `fixed`), discount value, max discount, minimum order, budget, spent,
-  starts_at, ends_at, status, target cooperative/vendor/category, per-member limit,
-  created_by.
-- **coupon_redemptions** — coupon, order, member, discount amount, status, created_at.
 
-Rules:
-
-- Coupons are issued by CIVA only. A member can apply one eligible coupon per order.
-- Coupon applies to goods, not delivery. CIVA funds the discount. The vendor is paid on
-  pre-coupon goods. Coupon budget is released on order cancellation.
-- Store products use the same product tables; the store is a vendor of kind
-  `cooperative_store`.
+Vendor products are listed by service area. A CIVA-direct item can be listed by CIVA
+Operations or sourced for a vendor-failed order. There is no cooperative-store product
+owner.
 
 ### 4.4 Orders and fulfilment
 
 - **orders** — order number, checkout reference, member, cooperative, credit cycle,
-  supplier vendor (nullable for direct), route (`cooperative_store`, `local_vendor`,
-  `civa_direct`), status, subtotal, coupon discount, delivery fee, total, credit charge,
-  commission rate, commission amount, delivery address snapshot, timestamps,
-  idempotency key.
-- **order_items** — order, product (nullable for direct requests), name snapshot,
-  quantity, unit price, line total, cost price, item status.
+  vendor (nullable for direct), route (`vendor`, `civa_direct`), status, subtotal, total,
+  credit charge, commission rate/amount, fulfilment preference (`pickup`, `delivery`),
+  address snapshot, timestamps, idempotency key.
+- **order_items** — order, product (nullable), name snapshot, quantity, unit price, line
+  total, cost price, item status.
 - **order_events** — order, event, actor, metadata, created_at.
-- **fulfilments** — order, method (`pickup`, `vendor_delivery`, `civa_delivery`), status,
-  delivery partner, tracking, proof document, delivered_at, confirmed_at.
-- **delivery_partners** — name, phone, coverage, cost, status.
-- **suppliers** — direct-procurement suppliers: name, contact, bank details, category,
-  status.
-- **direct_purchases** — order/item, supplier, cost, delivery cost, status, paid_at,
-  proof document, recorded_by.
+- **fulfilments** — order, method, status, proof document, delivered_at, confirmed_at.
+  Delivery partner and fee fields are intentionally deferred.
+- **suppliers** — CIVA-direct suppliers: name, contact, bank details, category, status.
+- **direct_purchases** — order/item, supplier, cost, delivery cost if known, status,
+  paid_at, proof, recorded_by.
 - **disputes** — order, opened_by, reason, status, resolution, assigned_to, timestamps.
-- **return_requests** — order, items, reason, status, credit amount, timestamps (Phase 3).
+- **return_requests** — order, items, reason, status, credit amount, timestamps.
 
 Order rules:
 
-- Checkout splits a multi-supplier basket into one order per supplier, under one checkout
-  reference. Member credit is reserved once across the resulting orders.
-- Member may cancel before vendor acceptance. Vendor rejection releases the credit.
-- Vendor accepts → prepares → fulfils. Confirmation moves reserved credit to spent.
-- CIVA Ops may reassign an unavailable/rejected order to CIVA direct without releasing
-  the member's credit; price is preserved and the difference is CIVA's sourcing cost.
-- Direct orders can be for catalogue items or operator-quoted requests; each direct
-  purchase records supplier cost.
-- User-facing catalogue is filtered by the member's location and vendor service areas.
-- Store orders are recorded and stock-tracked; they are not paid out through CIVA.
+- Checkout splits a multi-supplier basket into one order per supplier under one checkout
+  reference. Credit is reserved once across the resulting orders.
+- Vendor accepts → prepares → fulfils. Member confirmation moves reserved to spent.
+- Vendor rejection releases the order; if CIVA Operations can source it, they may convert
+  the order to `civa_direct` without releasing the member's credit. Price is preserved and
+  the difference becomes CIVA's direct cost/contribution.
+- CIVA direct may also be the initial route when no vendor can serve the member's location.
+- **Pickup/delivery is a deferred process.** Members record a preference, but no pickup
+  workflow, fee, provider or third-party delivery integration is implemented now. CIVA
+  direct is expected to arrange delivery manually until that policy is finalised.
+- CIVA direct suppliers are paid through recorded direct purchases.
 
 ### 4.5 Vendor payables, payouts and CIVA books
 
-- **vendor_payables** — vendor, order, goods amount, commission, delivery fee payable,
-  net payable, status, created_at. Created on confirmed external-vendor orders. No
-  payable for the cooperative store.
+- **vendor_payables** — vendor, order, goods amount, commission, net payable, status,
+  created_at. Created on confirmed vendor orders.
 - **vendor_payouts** — vendor, batch reference, period, gross, commission, early-payout
   discount, net paid, payout type (`regular`, `early`), status, requested_at,
   scheduled_at, paid_at, bank reference, proof, approved_by.
@@ -313,37 +272,33 @@ Order rules:
 - **operating_periods** — accounting period for reporting.
 
 CIVA financial ledger is separate from the member credit ledger. It records cooperative
-receivables, vendor payables, commission income, direct contribution, coupon expense,
-delivery expense, cash and bank movements. Commissions/concessions are not treated as
-profit until the relevant settlement is recorded.
+receivables, vendor payables, supplier purchases, commission income, direct contribution,
+cash and bank movements.
 
-Vendor payout rules:
+Payout rules:
 
-- Regular payout on the agreed cycle; early payout on vendor request at the vendor's
-  agreed discount.
-- Finance approval is required; the same user cannot both request and approve a payout.
-- Payouts are bank transfers for launch; record bank reference and proof. PSP/bank API
-  automation is a later enhancement.
-- CIVA direct suppliers are paid through recorded purchase payments.
-- Proposed cash timing: regular vendor payouts align with the cooperative cycle; early
-  payouts are CIVA-funded advances and carry the discount. Working capital covers direct
-  purchases and any payout-to-settlement timing gap.
+- Regular vendor payout on the agreed cycle.
+- Early payout on vendor request at the agreed discount; finance approval required.
+- Same user cannot both request and approve a payout.
+- Bank transfers for launch; record reference and proof. PSP automation is later.
+- CIVA direct supplier payments are recorded in `direct_purchases`.
 
 ### 4.6 Platform tables
 
-- **email_outbox** — recipient, template key, context JSON, status (`queued`,
-  `processing`, `sent`, `failed`), attempts, scheduled_for, leased_at, sent_at, error.
 - **audit_logs** — actor, action, entity type/id, metadata, IP, created_at.
 - **platform_settings** — key, JSON value, updated_by, updated_at.
 - **idempotency_keys** — scope, key, response hash, created_at, expires_at.
 
+Coupons are intentionally absent. Delivery partner/fee tables are intentionally absent.
+Add them in a later phase when their business rules are settled.
+
 ### 4.7 Connection map
 
 ```text
+User 1──1 CooperativeManager N──1 Cooperative
 User 1──1 Member N──1 Cooperative
-User 1──1 Vendor    N──1 Cooperative (store only)
-User 1──1 CivaStaff (internal)
-User 1──N CooperativeManager N──1 Cooperative
+User 1──1 Vendor
+User 1──1 CivaStaff (internal, permission groups)
 
 Cooperative 1──N CooperativeAgreement
 Cooperative 1──N CreditCycle 1──N MemberCreditAccount 1──N CreditLedgerEntry
@@ -351,24 +306,23 @@ CreditCycle 1──1 CooperativeSettlement 1──N SettlementPayment
 CreditCycle 1──0..1 RecoveryReport
 
 Member 1──N Order N──1 CreditCycle
-Order 1──N OrderItem N──0..1 Product N──1 Vendor
-Order 0..1 CouponRedemption N──1 Coupon
-Order 1──0..1 Fulfilment N──0..1 DeliveryPartner
+Order 1──N OrderItem N──0..1 Product N──0..1 Vendor
+Order 1──0..1 Fulfilment
 Order 1──0..1 Dispute
 Order 1──0..1 DirectPurchase N──0..1 Supplier
 
 Vendor 1──N VendorPayable N──1 Order
 Vendor 1──N VendorPayout 1──N VendorPayoutItem N──1 VendorPayable
-Order/Payout/Settlement 1──N JournalLine N──1 LedgerAccount (through JournalEntry)
+Order/Settlement/Payout 1──N JournalLine N──1 LedgerAccount
 ```
 
 ---
 
-## 5. API design
+## 5. APIs
 
-Base: `/api/v1`. JSON. JWT bearer. File uploads are multipart. Error shape is
-`{ "detail": "...", "fields": { ... } }`. Pagination is page/page_size. All financial
-mutations accept `Idempotency-Key` and write an audit record.
+Base `/api/v1`. JSON, JWT bearer, multipart for files. Error shape:
+`{ "detail": "...", "fields": { ... } }`. Page/page_size pagination. Financial mutations
+accept `Idempotency-Key`.
 
 ### Public and auth
 
@@ -393,8 +347,6 @@ mutations accept `Idempotency-Key` and write an audit record.
 - `PUT /manager/cycles/{id}/members/{member_id}/limit`
 - `GET /manager/cycles/{id}/recovery-report`
 - `GET /manager/settlements`, `POST /manager/settlements/{id}/payments`
-- `GET /manager/store/...` if the cooperative store is managed by this account; otherwise
-  via the store vendor account.
 
 ### Member
 
@@ -402,7 +354,6 @@ mutations accept `Idempotency-Key` and write an audit record.
 - `GET /member/credit`
 - `GET/POST /member/addresses`
 - `GET /catalog/products` — filtered by location
-- `GET /member/coupons`
 - `POST /orders` — checkout; returns one or more supplier orders
 - `GET /member/orders`, `GET /orders/{id}`
 - `POST /member/orders/{id}/confirm`
@@ -419,7 +370,7 @@ mutations accept `Idempotency-Key` and write an audit record.
 - `GET /vendor/payables`, `GET /vendor/payouts`
 - `POST /vendor/payouts/early-request`
 
-### CIVA Ops / Admin API (`/ops`)
+### CIVA staff API (`/ops`)
 
 - `GET /ops/overview`
 - `GET /ops/cooperatives`, `GET /ops/cooperatives/{id}`
@@ -429,21 +380,26 @@ mutations accept `Idempotency-Key` and write an audit record.
 - `GET /ops/cycles`, `POST /ops/cycles/{id}/close`
 - `GET /ops/orders`, `GET /ops/orders/{id}`
 - `POST /ops/orders/{id}/source-direct`
-- `GET/POST /ops/coupons`, `POST /ops/coupons/{id}/activate`
 - `GET /ops/settlements`, `POST /ops/settlement-payments/{id}/verify`
 - `GET /ops/payouts`, `POST /ops/payouts/{id}/approve`, `/mark-paid`
 - `GET /ops/finance/ledger`
 - `GET /ops/audit`, `GET/PATCH /ops/settings`
-- `GET/POST /ops/users` for internal staff accounts
+- `GET/POST /ops/users` for internal staff accounts and role groups
 
-Detailed endpoint payloads and role checks will be in the OpenAPI schema. The frontend
-will generate its TypeScript API client from that schema.
+Permissions are checked by role group and object scope. The OpenAPI schema is the source
+for the generated frontend client.
 
-### Internal
+### Node mail service
 
-- `POST /internal/email-jobs/lease` — Node worker only.
-- `POST /internal/email-jobs/{id}/result` — success/failure and provider message id.
-- Protected by a rotating internal key/IP allowlist; not reachable by browser tokens.
+Separate app, server-to-server only:
+
+- `GET /mail/health`, `GET /mail/health/smtp`
+- `POST /mail/send/otp`
+- `POST /mail/send/password-reset`
+- `POST /mail/send/welcome`
+- `POST /mail/send/notification`
+
+All except health require `X-Service-Token`. The browser never calls these endpoints.
 
 ---
 
@@ -452,73 +408,76 @@ will generate its TypeScript API client from that schema.
 ### Cooperative onboarding
 
 1. Manager registers on the public site.
-2. CIVA Ops reviews registration, documents and recovery agreement.
+2. CIVA Operations reviews registration, documents and recovery agreement.
 3. CIVA records the signed agreement reference and activates the cooperative.
-4. Manager verifies capacity and member limits for the cycle.
+4. Manager confirms recovery capacity and member limits.
 5. CIVA sends an activation email.
 
 ### Member onboarding
 
-1. Member registers with cooperative code (or manager sends an invite).
+1. Member registers with cooperative code.
 2. Manager approves or rejects.
-3. Approved member appears in the credit cycle; manager sets the monthly limit.
+3. Approved member appears in the cycle; manager sets the monthly limit.
 4. Member sees the balance; no spending until the cycle is active.
 
 ### Order and credit
 
-1. Member shops store/local vendors/CIVA direct by location.
-2. Checkout validates service area, stock and limit; selects eligible coupon.
-3. Server creates one order per supplier under one checkout reference and reserves credit.
-4. Order is sent to the vendor. Vendor accepts, prepares and fulfils (or rejects).
-5. Member confirms delivery. Reserved credit becomes spent.
-6. CIVA Ops can resolve disputes and convert an unavailable order to CIVA direct.
+1. Member shops vendor products by location; if no vendor can serve, CIVA direct is
+   available.
+2. Checkout validates service area, stock and limit.
+3. Server reserves credit and creates one order per supplier under one checkout reference.
+4. Vendor accepts, prepares and fulfils — or rejects.
+5. If a vendor rejects or cannot supply, CIVA Operations can convert to CIVA direct and
+   preserve the member's price/credit.
+6. Member confirms; reserved credit becomes spent.
+
+### CIVA direct
+
+1. A vendor order fails or no vendor can supply the member's order.
+2. CIVA Operations confirms the member's price/credit, records a supplier and a direct
+   purchase.
+3. CIVA buys the goods with revolving capital and arranges delivery. The final delivery
+   process is still to be decided.
+4. Member confirms; credit moves to spent; direct cost and contribution are recorded.
 
 ### Month-end
 
-1. All open orders must be terminal before the cycle can close.
-2. CIVA generates the Recovery Report (member spend, coupon, store/local/direct split,
-   CIVA amount due).
+1. Open orders must be terminal before the cycle closes.
+2. CIVA generates the Recovery Report.
 3. Manager recovers from members and records/upload proof of settlement.
-4. CIVA Finance verifies the settlement.
-5. Vendor payables are created/aged; vendors receive regular or early payout.
-6. CIVA books the journal entries and closes the cycle.
+4. CIVA Accountant verifies the settlement.
+5. Vendor payables are settled or advanced; CIVA books the entries.
+6. The cycle closes.
 
 ### Vendor onboarding
 
 1. Vendor registers.
-2. CIVA Ops reviews the store, bank and agreement.
+2. CIVA Operations reviews the business, bank details and agreement.
 3. Vendor is activated and can list products.
 4. Commission and payment terms are set; early-payout discount is agreed.
-5. Payment details can only be changed through a controlled review.
-
-### CIVA direct
-
-1. A store/local order is rejected or unavailable, or an operator sources an unlisted
-   request.
-2. CIVA Ops preserves the member's price/credit and records a direct-purchase supplier.
-3. CIVA pays the supplier and arranges third-party delivery.
-4. Member confirms; credit moves to spent; direct cost and contribution are booked.
+5. Bank detail changes go through a controlled review.
 
 ---
 
 ## 7. Phases
 
-### Phase 0 — Production platform
+### Phase 0 — Local foundation
 
-- Confirm cPanel database engine/version, Node/Python versions, domains and SMTP.
-- Create Django API app, Node frontend server, Node mail worker and cPanel cron.
-- Implement users, public/admin sign-in split, roles, JWT/cookies, audit base, health
-  checks, staging and backups.
-- Keep the landing as-is; add production plumbing behind it.
+- Local Django 6.1 + MariaDB 11.4 + Node environment that mirrors production.
+- Project skeleton, auth, public/staff login split, permission groups, audit base.
+- `core/mail.py` equivalent that calls the Node mailer with a service token.
+- Node mailer service contract and local test email.
+- `/admin` CIVA console shell.
+- Keep the landing as-is; do not build business features on the prototype schema.
 
-**Exit:** landing live on cPanel; API health; test email reaches an inbox through the
-Node worker; CIVA staff can sign in at `/admin`; public roles cannot.
+**Exit:** login, roles, mailer test and base health work locally; the path to MariaDB/
+cPanel is documented and not SQLite-specific.
 
 ### Phase 1 — Trust and credit
 
 - Cooperative registration, verifier queue, agreement capture and activation.
-- Recovery capacity, monthly cycles, member onboard/approve, member limits, credit
-  ledger, Recovery Report, settlement obligation.
+- Recovery capacity, monthly cycles, member onboarding/approval, limits (₦50,000 minimum),
+  credit ledger, Recovery Report, settlement obligation.
 - Vendor registration, verifier queue, service areas, bank and agreements.
 - Email notifications for onboarding.
 
@@ -527,68 +486,61 @@ member can be approved and see a limit; every action is audited.
 
 ### Phase 2 — Catalogue and checkout
 
-- Vendor products/images/stock, store catalogue, location filtering.
-- Coupons, member cart/checkout, one-order-per-supplier split.
+- Vendor products/images/stock; CIVA-direct product/route support.
+- Member location filtering, checkout, one-order-per-supplier split.
 - Credit reservation/release; order events; member/vendor order lists.
+- No coupons. No delivery fee/provider.
 
-**Exit:** a member can check out with credit and a coupon; no over-reservation; supplier
-orders split correctly.
+**Exit:** a member can order with credit; orders split correctly; no over-reservation.
 
 ### Phase 3 — Fulfilment and CIVA direct
 
-- Vendor accept/reject/prepare/fulfil, delivery partners, proof, member confirmation.
-- Cancellations, returns, disputes.
-- CIVA Ops direct sourcing and supplier purchase records.
+- Vendor accept/reject/prepare/fulfil.
+- Member confirmation; cancellation, returns and disputes.
+- CIVA Operations direct sourcing, supplier records and direct purchase records.
+- Member pickup/delivery preference captured; actual pickup workflow and delivery
+  provider remain deferred.
 
-**Exit:** full order lifecycle from checkout to confirmed delivery, including a direct
-fallback.
+**Exit:** full order lifecycle from checkout to confirmed delivery, including a
+vendor-failed order converted to CIVA direct.
 
 ### Phase 4 — Settlement, payouts and CIVA books
 
 - Cycle close, Recovery Report, cooperative settlement recording/verification.
-- Vendor payables, payout batches, early payout discount, bank transfer proof.
+- Vendor payables, payout batches, early-payout discount, bank transfer proof.
 - Double-entry CIVA financial ledger and reports.
 
 **Exit:** one complete month-end cycle with accurate recovery, vendor payout and books.
 
-### Phase 5 — Operator finance and controls
+### Phase 5 — Operator controls and reporting
 
-- CIVA dashboard, exceptions, reconciliation, exports, internal staff access levels,
-  2FA, settings and audit review.
-- Capital/funding-partner reporting if required.
+- CIVA dashboard, exceptions, reconciliation, exports, permission groups, 2FA, settings.
+- Optional auditor role and capital/funding partner reporting.
 
 ### Phase 6 — Mobile
 
-- Member and vendor mobile apps using the same API and design tokens.
-- Push/notification channel; keep email as the system of record for transactional mail.
+- Member and vendor mobile apps on the same API and design tokens.
+
+### Later backlog (not in phases 0–6)
+
+- Coupons; CIVA-funded.
+- Delivery fee/provider/pickup workflow and third-party delivery integration.
+- Capital/funding partner reporting if needed.
 
 ---
 
-## 8. Decisions needed before Phase 0 coding
+## 8. Remaining confirmations and next step
 
-1. **Settlement scope:** propose CIVA bills only external-vendor and direct spend; store
-   spend is internal to the cooperative. Confirm.
-2. **Database:** confirm the cPanel engine/version. If PostgreSQL is only 10.x, choose
-   MySQL/MariaDB.
-3. **Delivery:** are member delivery fees part of credit, included in price, or paid
-   separately? Proposed: a separate credit-charged delivery fee, with commission on
-   goods only.
-4. **Coupons:** one per order, CIVA-funded, goods only, no stacking. Confirm.
-5. **Direct fulfilment:** fallback for catalogue items only, or also operator-quoted
-   requests? Proposed: both, with quoted requests after Phase 3.
-6. **CIVA admin roles:** CIVA Admin / Ops / Finance, with 2FA for all. Confirm names.
-7. **Cooperative store:** confirm it uses a separate vendor account and has 0% CIVA
-   commission and no CIVA payout.
-8. **Minimum line:** keep enforced ₦100,000 minimum; confirm the landing's ₦500,000
-   remains only an example.
-9. **Multi-role accounts:** confirm one primary role per user at launch.
+1. **CIVA staff roles:** proposed Administrator, Accountant and Operations, built as
+   Django permission groups; Auditor optional. Confirm names and permission boundaries.
+2. **One order per supplier** is the proposed rule. Confirm.
+3. **One primary role per user** at launch. Confirm.
+4. **CIVA direct:** fallback for failed vendor orders, and initial route when no vendor can
+   supply. It is not a separate store. Confirm.
+5. **Vendor commission/payout terms:** 3% default and early-payout discount to be agreed
+   per vendor. Confirm before Phase 4.
+6. **Development minimum:** ₦50,000. Confirm before Phase 1.
 
-## 9. Next step
-
-Start Phase 0 with a hosting audit (cPanel DB, Python, Node, SMTP, cron) and a clean
-Django/Node skeleton. Do not build more business features on the prototype schema.
-
----
-
-*This plan supersedes the earlier Phase 1/Phase 2 plan. The landing page and brand work
-are the accepted baseline.*
+Next step is Phase 0 locally. Hosting remains informational: build with Django 6.1 and
+MariaDB 11.4 locally, keep the cPanel target in view, and migrate after the local flows
+are solid.

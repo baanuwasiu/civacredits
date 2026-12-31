@@ -11,7 +11,7 @@ from apps.members.models import Member
 
 from .models import CreditAccount, CreditCycle, CreditLedgerEntry
 
-MIN_MONTHLY_CREDIT_LINE = Decimal("100000.00")
+MIN_MONTHLY_CREDIT_LINE = Decimal("50000.00")
 
 
 def _month_start(day: date) -> date:

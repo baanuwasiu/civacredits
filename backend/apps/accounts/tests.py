@@ -179,7 +179,7 @@ class PhaseOneAPITests(APITestCase):
         self.login("admin@test.civa")
         response = self.client.post(
             f"/api/v1/coop/members/{member.id}/limit/",
-            {"monthly_limit": "99999.00"},
+            {"monthly_limit": "49999.00"},
             format="json",
         )
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
@@ -209,7 +209,7 @@ class PhaseOneAPITests(APITestCase):
         self.assertEqual(credit.status_code, status.HTTP_200_OK)
         self.assertEqual(credit.data["account"]["limit_amount"], "150000.00")
         self.assertEqual(credit.data["account"]["available_amount"], "150000.00")
-        self.assertEqual(credit.data["minimum_monthly_line"], "100000.00")
+        self.assertEqual(credit.data["minimum_monthly_line"], "50000.00")
 
     def test_limit_cannot_be_set_without_a_recorded_recovery_agreement(self):
         cooperative = self.register_cooperative()

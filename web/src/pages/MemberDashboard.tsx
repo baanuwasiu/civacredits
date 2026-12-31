@@ -192,7 +192,7 @@ export default function MemberDashboard() {
       {isActive && account && (
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-teal/15 bg-teal-soft/50 px-5 py-4 text-sm text-ink/60">
           <span>
-            Need to spend? The storefront, vendors and CIVA coupons arrive in Phase 2.
+            Need to spend? The storefront, vendors and CIVA direct arrive in Phase 2.
           </span>
           <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-teal/60">
             Coming next

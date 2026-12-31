@@ -357,7 +357,7 @@ export default function CoopDashboard() {
 
       <SetLimitModal
         member={limitMember}
-        minimum={100000}
+        minimum={50000}
         onClose={() => setLimitMember(null)}
         onDone={() => {
           queryClient.invalidateQueries({ queryKey: ["coop-members"] });

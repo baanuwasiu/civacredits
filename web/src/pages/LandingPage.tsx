@@ -34,14 +34,14 @@ const STEPS = [
     copy: (
       <>
         Managers approve the member and set the monthly limit within the cooperative&apos;s
-        recovery capacity. The CIVA minimum is <CountUp value={100000} prefix="₦" duration={1200} />.
+        recovery capacity. The CIVA minimum is <CountUp value={50000} prefix="₦" duration={1200} />.
       </>
     ),
   },
   {
     number: "02",
     title: "The member spends.",
-    copy: "Shop the cooperative store first, verified local vendors next and CIVA direct when both cannot supply.",
+    copy: "Shop verified local vendors, with CIVA direct when a vendor cannot supply.",
   },
   {
     number: "03",
@@ -338,7 +338,7 @@ export default function LandingPage() {
                   tone="dark"
                   items={[
                     "Member approval",
-                    "Limits from ₦100,000",
+                    "Limits from ₦50,000",
                     "Monthly Recovery Report",
                     "No member chasing",
                   ]}
@@ -364,7 +364,7 @@ export default function LandingPage() {
                   More places to use it.
                 </h3>
                 <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/80">
-                  Shop the cooperative store, verified local vendors and CIVA direct — all against
+                  Shop verified local vendors and CIVA direct — all against
                   one visible monthly balance.
                 </p>
                 <RoleList
@@ -637,7 +637,7 @@ function HeroVisual() {
         <div className="lp-credit-divider" />
         <div className="lp-credit-row">
           <span>Shop</span>
-          <b>Cooperative store + local vendors</b>
+          <b>Local vendors + CIVA direct</b>
         </div>
         <div className="lp-credit-row">
           <span>Pay</span>
