@@ -54,3 +54,71 @@ export function Reveal({
     </div>
   );
 }
+
+export function CountUp({
+  value,
+  prefix = "",
+  suffix = "",
+  decimals = 0,
+  duration = 1400,
+  className = "",
+}: {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  duration?: number;
+  className?: string;
+}) {
+  const { ref, inView } = useInView<HTMLSpanElement>();
+  const reduceMotionAtMount =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const [display, setDisplay] = useState(reduceMotionAtMount ? value : 0);
+
+  useEffect(() => {
+    if (!inView) return;
+
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduceMotion) {
+      setDisplay(value);
+      return;
+    }
+
+    let frame = 0;
+    const started = performance.now();
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - started) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(value * eased);
+      if (progress < 1) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        setDisplay(value);
+      }
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [inView, value, duration]);
+
+  const formatter = new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+  const finalText = `${prefix}${formatter.format(value)}${suffix}`;
+
+  return (
+    <span ref={ref} className={`tabular-nums ${className}`.trim()} aria-label={finalText}>
+      <span aria-hidden="true">
+        {prefix}
+        {formatter.format(display)}
+        {suffix}
+      </span>
+    </span>
+  );
+}
