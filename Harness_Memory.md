@@ -35,8 +35,9 @@ CIVA is **not** CMSMCS and must not be presented as integrated with it.
 ## Status (last updated)
 
 - **Updated:** 2026-12-31
-- **Repo:** `C:\Harness\civa` — branch `master`, no remote configured yet.
-- **Git state:** clean; last feature commit `248b9db`; memory file committed.
+- **Repo:** `https://github.com/baanuwasiu/civacredits.git` — branch `main`.
+- **Git state:** clean, tracking `origin/main`; last feature commit `248b9db`; memory
+  file committed and pushed.
 - **Phase:** Phase 1 foundation built. Phase 2A has not started.
 - **Verification:** 11 Django API tests pass; TypeScript and Vite build pass.
 - **Local runtime note:** the API targets Django 5.2 LTS in `requirements.txt`. The
@@ -132,12 +133,10 @@ Source-controlled API tests stay in `backend/apps/accounts/tests.py`.
 - [ ] Decide whether managers can add/invite members directly.
 - [ ] Decide `/admin` split for CIVA operators.
 - [ ] Decide whether unused monthly credit expires (current UI/assumption: yes).
-- [ ] Add a git remote for cross-machine resume.
 - [ ] Re-run the suite on Django 5.2 LTS once the environment can install it.
 
 ## Known issues / caveats
 
-- No git remote is configured for `civa`, so this memory is local to this machine.
 - CIVA and `civa_credit` are separate folders; `civa_credit` is not this repo.
 - Do not re-introduce CMSMCS integration or “system of record” claims.
 - The responsive web layout is tested down to 500 px; true mobile apps are Phase 6.
