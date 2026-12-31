@@ -36,7 +36,7 @@ CIVA is **not** CMSMCS and must not be presented as integrated with it.
 
 - **Updated:** 2026-12-31
 - **Repo:** `C:\Harness\civa` — branch `master`, no remote configured yet.
-- **Git state:** clean through feature commit `248b9db`; memory file added after it.
+- **Git state:** clean; last feature commit `248b9db`; memory file committed.
 - **Phase:** Phase 1 foundation built. Phase 2A has not started.
 - **Verification:** 11 Django API tests pass; TypeScript and Vite build pass.
 - **Local runtime note:** the API targets Django 5.2 LTS in `requirements.txt`. The
