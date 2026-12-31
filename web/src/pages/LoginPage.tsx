@@ -145,7 +145,7 @@ export default function LoginPage() {
               </div>
             </Field>
 
-            <Button type="submit" variant="teal" loading={submitting} className="w-full">
+            <Button type="submit" variant="black" loading={submitting} className="w-full">
               Sign in
             </Button>
           </form>

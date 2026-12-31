@@ -59,6 +59,10 @@
     @apply bg-orange text-ink hover:bg-[#ff9943] active:translate-y-px;
   }
 
+  .btn-black {
+    @apply bg-[#0a0a0a] text-white hover:bg-[#202020] active:translate-y-px;
+  }
+
   .btn-teal {
     @apply bg-teal text-white hover:bg-teal-dark active:translate-y-px;
   }

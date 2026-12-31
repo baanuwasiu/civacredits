@@ -8,7 +8,7 @@ import {
 
 import { statusTone } from "../lib/format";
 
-type Variant = "primary" | "teal" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "black" | "teal" | "secondary" | "ghost" | "danger";
 
 export function Button({
   variant = "primary",
